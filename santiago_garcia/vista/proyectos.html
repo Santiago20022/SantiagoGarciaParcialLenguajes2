@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos Prácticos</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html" class="active">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Proyectos de Ejemplo</h1>
+            <p class="subtitle">Ejemplos prácticos con JavaScript</p>
+        </header>
+
+        <section class="content-section">
+            <h2>Proyecto 1: Calculadora</h2>
+            <p>Una calculadora simple que realiza operaciones básicas.</p>
+
+            <div class="code-container">
+                <div class="code-title">HTML de la calculadora</div>
+                <pre>
+&lt;div class="calculadora"&gt;
+    &lt;input type="text" id="display" readonly&gt;
+    &lt;div class="botones"&gt;
+        &lt;button onclick="agregarNumero('7')"&gt;7&lt;/button&gt;
+        &lt;button onclick="agregarNumero('8')"&gt;8&lt;/button&gt;
+        &lt;button onclick="agregarNumero('9')"&gt;9&lt;/button&gt;
+        &lt;button onclick="operacion('/')"&gt;/&lt;/button&gt;
+        
+        &lt;button onclick="agregarNumero('4')"&gt;4&lt;/button&gt;
+        &lt;button onclick="agregarNumero('5')"&gt;5&lt;/button&gt;
+        &lt;button onclick="agregarNumero('6')"&gt;6&lt;/button&gt;
+        &lt;button onclick="operacion('*')"&gt;*&lt;/button&gt;
+        
+        &lt;button onclick="agregarNumero('1')"&gt;1&lt;/button&gt;
+        &lt;button onclick="agregarNumero('2')"&gt;2&lt;/button&gt;
+        &lt;button onclick="agregarNumero('3')"&gt;3&lt;/button&gt;
+        &lt;button onclick="operacion('-')"&gt;-&lt;/button&gt;
+        
+        &lt;button onclick="agregarNumero('0')"&gt;0&lt;/button&gt;
+        &lt;button onclick="limpiar()"&gt;C&lt;/button&gt;
+        &lt;button onclick="calcular()"&gt;=&lt;/button&gt;
+        &lt;button onclick="operacion('+')"&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+                </pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-title">JavaScript de la calculadora</div>
+                <pre>
+let display = document.getElementById('display');
+let numeroActual = '';
+let numeroAnterior = '';
+let operacionActual = '';
+
+function agregarNumero(num) {
+    numeroActual += num;
+    display.value = numeroActual;
+}
+
+function operacion(op) {
+    if (numeroActual === '') return;
+    
+    if (numeroAnterior !== '') {
+        calcular();
+    }
+    
+    operacionActual = op;
+    numeroAnterior = numeroActual;
+    numeroActual = '';
+}
+
+function calcular() {
+    if (numeroAnterior === '' || numeroActual === '') return;
+    
+    let resultado;
+    let anterior = parseFloat(numeroAnterior);
+    let actual = parseFloat(numeroActual);
+    
+    switch(operacionActual) {
+        case '+':
+            resultado = anterior + actual;
+            break;
+        case '-':
+            resultado = anterior - actual;
+            break;
+        case '*':
+            resultado = anterior * actual;
+            break;
+        case '/':
+            if (actual === 0) {
+                alert('No se puede dividir por cero');
+                limpiar();
+                return;
+            }
+            resultado = anterior / actual;
+            break;
+        default:
+            return;
+    }
+    
+    numeroActual = resultado.toString();
+    operacionActual = '';
+    numeroAnterior = '';
+    display.value = resultado;
+}
+
+function limpiar() {
+    numeroActual = '';
+    numeroAnterior = '';
+    operacionActual = '';
+    display.value = '';
+}
+                </pre>
+            </div>
+
+            <h2>Proyecto 2: Lista de Tareas</h2>
+            <p>Una aplicación para gestionar tareas pendientes.</p>
+
+            <div class="code-container">
+                <div class="code-title">HTML del to-do list</div>
+                <pre>
+&lt;div class="todo-app"&gt;
+    &lt;h2&gt;Mis Tareas&lt;/h2&gt;
+    &lt;div class="input-group"&gt;
+        &lt;input type="text" id="nuevaTarea" placeholder="Nueva tarea..."&gt;
+        &lt;button id="btnAgregar"&gt;Agregar&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul id="listaTareas"&gt;&lt;/ul&gt;
+    &lt;div class="stats"&gt;
+        &lt;span id="total"&gt;0 tareas&lt;/span&gt;
+        &lt;button id="btnLimpiar"&gt;Limpiar completadas&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+                </pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-title">JavaScript del to-do list</div>
+                <pre>
+let input = document.getElementById('nuevaTarea');
+let btnAgregar = document.getElementById('btnAgregar');
+let lista = document.getElementById('listaTareas');
+let total = document.getElementById('total');
+let btnLimpiar = document.getElementById('btnLimpiar');
+
+let tareas = [];
+
+function agregarTarea() {
+    let texto = input.value.trim();
+    
+    if (texto === '') {
+        alert('Escribe una tarea');
+        return;
+    }
+    
+    let tarea = {
+        id: Date.now(),
+        texto: texto,
+        completada: false
+    };
+    
+    tareas.push(tarea);
+    input.value = '';
+    renderizar();
+}
+
+function toggleTarea(id) {
+    let tarea = tareas.find(t => t.id === id);
+    if (tarea) {
+        tarea.completada = !tarea.completada;
+        renderizar();
+    }
+}
+
+function eliminarTarea(id) {
+    tareas = tareas.filter(t => t.id !== id);
+    renderizar();
+}
+
+function limpiarCompletadas() {
+    tareas = tareas.filter(t => !t.completada);
+    renderizar();
+}
+
+function renderizar() {
+    lista.innerHTML = '';
+    
+    tareas.forEach(tarea => {
+        let li = document.createElement('li');
+        li.className = tarea.completada ? 'completada' : '';
+        
+        let checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = tarea.completada;
+        checkbox.addEventListener('change', () => toggleTarea(tarea.id));
+        
+        let span = document.createElement('span');
+        span.textContent = tarea.texto;
+        
+        let btnEliminar = document.createElement('button');
+        btnEliminar.textContent = 'X';
+        btnEliminar.className = 'btn-eliminar';
+        btnEliminar.addEventListener('click', () => eliminarTarea(tarea.id));
+        
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(btnEliminar);
+        lista.appendChild(li);
+    });
+    
+    total.textContent = tareas.length + ' tareas';
+}
+
+btnAgregar.addEventListener('click', agregarTarea);
+input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') agregarTarea();
+});
+btnLimpiar.addEventListener('click', limpiarCompletadas);
+
+renderizar();
+                </pre>
+            </div>
+
+            <h2>Proyecto 3: Quiz</h2>
+            <p>Un cuestionario interactivo con preguntas y respuestas.</p>
+
+            <div class="code-container">
+                <div class="code-title">JavaScript del quiz</div>
+                <pre>
+let preguntas = [
+    {
+        pregunta: 'Qué significa JS?',
+        opciones: ['JavaSuite', 'JavaScript', 'JustScript', 'JavaSource'],
+        respuestaCorrecta: 1
+    },
+    {
+        pregunta: 'Qué método agrega un elemento al final de un array?',
+        opciones: ['push()', 'pop()', 'shift()', 'unshift()'],
+        respuestaCorrecta: 0
+    },
+    {
+        pregunta: 'Qué operador se usa para comparar valor y tipo?',
+        opciones: ['==', '===', '=', '!='],
+        respuestaCorrecta: 1
+    }
+];
+
+let preguntaActual = 0;
+let puntaje = 0;
+
+let divQuiz = document.getElementById('quiz');
+let divResultado = document.getElementById('resultado');
+
+function mostrarPregunta() {
+    if (preguntaActual >= preguntas.length) {
+        mostrarResultado();
+        return;
+    }
+    
+    let p = preguntas[preguntaActual];
+    
+    let html = `
+        <h3>Pregunta ${preguntaActual + 1} de ${preguntas.length}</h3>
+        <p>${p.pregunta}</p>
+        <div class="opciones">
+    `;
+    
+    p.opciones.forEach((opcion, index) => {
+        html += `
+            <button class="opcion" onclick="verificarRespuesta(${index})">
+                ${opcion}
+            </button>
+        `;
+    });
+    
+    html += '</div>';
+    divQuiz.innerHTML = html;
+}
+
+function verificarRespuesta(respuesta) {
+    let p = preguntas[preguntaActual];
+    
+    if (respuesta === p.respuestaCorrecta) {
+        puntaje++;
+    }
+    
+    preguntaActual++;
+    mostrarPregunta();
+}
+
+function mostrarResultado() {
+    let porcentaje = (puntaje / preguntas.length) * 100;
+    
+    divQuiz.style.display = 'none';
+    divResultado.innerHTML = `
+        <h2>Quiz Completado</h2>
+        <p>Tu puntaje: ${puntaje} de ${preguntas.length}</p>
+        <p>Porcentaje: ${porcentaje.toFixed(0)}%</p>
+        <button onclick="reiniciar()">Intentar de nuevo</button>
+    `;
+    divResultado.style.display = 'block';
+}
+
+function reiniciar() {
+    preguntaActual = 0;
+    puntaje = 0;
+    divQuiz.style.display = 'block';
+    divResultado.style.display = 'none';
+    mostrarPregunta();
+}
+
+mostrarPregunta();
+                </pre>
+            </div>
+
+            <h2>Proyecto 4: Temporizador</h2>
+            <p>Un cronómetro y cuenta regresiva.</p>
+
+            <div class="code-container">
+                <div class="code-title">Cronómetro</div>
+                <pre>
+let display = document.getElementById('tiempo');
+let btnIniciar = document.getElementById('iniciar');
+let btnPausar = document.getElementById('pausar');
+let btnReiniciar = document.getElementById('reiniciar');
+
+let segundos = 0;
+let intervalo = null;
+let corriendo = false;
+
+function formatearTiempo(segs) {
+    let horas = Math.floor(segs / 3600);
+    let minutos = Math.floor((segs % 3600) / 60);
+    let segundos = segs % 60;
+    
+    return `${pad(horas)}:${pad(minutos)}:${pad(segundos)}`;
+}
+
+function pad(num) {
+    return num < 10 ? '0' + num : num;
+}
+
+function actualizar() {
+    segundos++;
+    display.textContent = formatearTiempo(segundos);
+}
+
+function iniciar() {
+    if (!corriendo) {
+        intervalo = setInterval(actualizar, 1000);
+        corriendo = true;
+        btnIniciar.disabled = true;
+        btnPausar.disabled = false;
+    }
+}
+
+function pausar() {
+    clearInterval(intervalo);
+    corriendo = false;
+    btnIniciar.disabled = false;
+    btnPausar.disabled = true;
+}
+
+function reiniciar() {
+    clearInterval(intervalo);
+    corriendo = false;
+    segundos = 0;
+    display.textContent = formatearTiempo(segundos);
+    btnIniciar.disabled = false;
+    btnPausar.disabled = true;
+}
+
+btnIniciar.addEventListener('click', iniciar);
+btnPausar.addEventListener('click', pausar);
+btnReiniciar.addEventListener('click', reiniciar);
+
+display.textContent = formatearTiempo(segundos);
+btnPausar.disabled = true;
+                </pre>
+            </div>
+
+            <h2>Proyecto 5: Validador de Formulario</h2>
+            <p>Validación en tiempo real de campos de formulario.</p>
+
+            <div class="code-container">
+                <div class="code-title">Validación de formulario</div>
+                <pre>
+let form = document.getElementById('formulario');
+let nombre = document.getElementById('nombre');
+let email = document.getElementById('email');
+let password = document.getElementById('password');
+let confirmar = document.getElementById('confirmar');
+
+function validarNombre() {
+    if (nombre.value.length < 3) {
+        mostrarError(nombre, 'El nombre debe tener al menos 3 caracteres');
+        return false;
+    }
+    mostrarExito(nombre);
+    return true;
+}
+
+function validarEmail() {
+    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!regex.test(email.value)) {
+        mostrarError(email, 'Email inválido');
+        return false;
+    }
+    mostrarExito(email);
+    return true;
+}
+
+function validarPassword() {
+    if (password.value.length < 6) {
+        mostrarError(password, 'La contraseña debe tener al menos 6 caracteres');
+        return false;
+    }
+    mostrarExito(password);
+    return true;
+}
+
+function validarConfirmacion() {
+    if (confirmar.value !== password.value) {
+        mostrarError(confirmar, 'Las contraseñas no coinciden');
+        return false;
+    }
+    mostrarExito(confirmar);
+    return true;
+}
+
+function mostrarError(input, mensaje) {
+    let parent = input.parentElement;
+    let small = parent.querySelector('small');
+    
+    parent.className = 'campo error';
+    small.textContent = mensaje;
+}
+
+function mostrarExito(input) {
+    let parent = input.parentElement;
+    parent.className = 'campo exito';
+}
+
+nombre.addEventListener('blur', validarNombre);
+email.addEventListener('blur', validarEmail);
+password.addEventListener('blur', validarPassword);
+confirmar.addEventListener('blur', validarConfirmacion);
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    let nombreValido = validarNombre();
+    let emailValido = validarEmail();
+    let passValido = validarPassword();
+    let confirmValido = validarConfirmacion();
+    
+    if (nombreValido && emailValido && passValido && confirmValido) {
+        alert('Formulario enviado correctamente');
+        form.reset();
+    }
+});
+                </pre>
+            </div>
+
+            <h2>Consejos para tus Proyectos</h2>
+            <div class="info-box">
+                <strong>Buenas prácticas:</strong>
+                <ul>
+                    <li>Planea antes de programar: dibuja o escribe qué quieres hacer</li>
+                    <li>Divide el problema en partes pequeñas</li>
+                    <li>Prueba cada función por separado</li>
+                    <li>Usa nombres descriptivos para variables y funciones</li>
+                    <li>Comenta tu código para explicar partes complicadas</li>
+                    <li>Maneja errores con try-catch cuando sea necesario</li>
+                    <li>Valida las entradas del usuario</li>
+                    <li>Guarda datos importantes en localStorage si es necesario</li>
+                </ul>
+            </div>
+
+            <h2>Ideas de Proyectos Adicionales</h2>
+            <p>Aquí hay más ideas para practicar:</p>
+            <ul>
+                <li><strong>Generador de colores aleatorios:</strong> Botón que cambia el color de fondo</li>
+                <li><strong>Contador de clicks:</strong> Registra cuántas veces se hace click en diferentes botones</li>
+                <li><strong>Convertidor de unidades:</strong> Temperaturas, distancias, monedas</li>
+                <li><strong>Generador de contraseñas:</strong> Crea contraseñas aleatorias con opciones</li>
+                <li><strong>Juego de memoria:</strong> Voltea cartas para encontrar pares</li>
+                <li><strong>Galería de imágenes:</strong> Modal que muestra imagen completa al hacer click</li>
+                <li><strong>Buscador en tabla:</strong> Filtra filas de una tabla en tiempo real</li>
+                <li><strong>Calculadora de propinas:</strong> Calcula propina según porcentaje</li>
+            </ul>
+
+            <div class="success-box">
+                <strong>Conclusión del tutorial:</strong>
+                <p>Has aprendido los fundamentos de JavaScript. Ahora la mejor forma de mejorar es practicando. Crea proyectos propios, experimenta con el código y no tengas miedo de cometer errores. Cada error es una oportunidad de aprender algo nuevo.</p>
+                <p>Recuerda: la programación se aprende programando. Empieza con proyectos simples y ve aumentando la complejidad poco a poco.</p>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="eventos.html" class="nav-button prev">Anterior</a>
+            <a href="index.html" class="nav-button">Inicio</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

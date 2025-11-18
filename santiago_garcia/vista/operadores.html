@@ -1,0 +1,580 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operadores en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html" class="active">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Operadores en JavaScript</h1>
+            <p class="subtitle">Como hacer operaciones con los datos</p>
+        </header>
+
+        <section class="content-section">
+            <h2>¿Qué son los Operadores?</h2>
+            <p>Los operadores son símbolos especiales que realizan operaciones sobre uno o más operandos (valores o variables). JavaScript tiene varios tipos de operadores que nos permiten hacer cálculos, comparaciones y operaciones lógicas.</p>
+
+            <h2>Operadores Aritméticos</h2>
+            <p>Se usan para realizar operaciones matemáticas básicas.</p>
+
+            <div class="code-container">
+                <div class="code-title">Operadores Aritméticos Básicos</div>
+                <pre>
+let a = 10;
+let b = 3;
+
+// Suma
+console.log(a + b);    // 13
+
+// Resta
+console.log(a - b);    // 7
+
+// Multiplicación
+console.log(a * b);    // 30
+
+// División
+console.log(a / b);    // 3.3333...
+
+// Módulo (residuo de la división)
+console.log(a % b);    // 1
+
+// Exponenciación
+console.log(a ** b);   // 1000 (10 elevado a la 3)
+
+// Ejemplo práctico: Convertir temperatura
+let celsius = 25;
+let fahrenheit = (celsius * 9/5) + 32;
+console.log(celsius + "°C = " + fahrenheit + "°F");  // 25°C = 77°F
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Explicación del Módulo (%):</strong> El operador módulo devuelve el residuo de una división. Por ejemplo, 10 % 3 = 1 porque 10 dividido entre 3 es 3 con residuo 1. Es útil para saber si un número es par (n % 2 === 0) o para operaciones cíclicas.
+            </div>
+
+            <h3>Operadores de Asignación</h3>
+            <div class="code-container">
+                <div class="code-title">Asignación y Operaciones Combinadas</div>
+                <pre>
+let x = 10;
+
+// Asignación simple
+x = 5;
+console.log(x);    // 5
+
+// Suma y asignación
+x += 3;            // equivale a: x = x + 3
+console.log(x);    // 8
+
+// Resta y asignación
+x -= 2;            // equivale a: x = x - 2
+console.log(x);    // 6
+
+// Multiplicación y asignación
+x *= 2;            // equivale a: x = x * 2
+console.log(x);    // 12
+
+// División y asignación
+x /= 4;            // equivale a: x = x / 4
+console.log(x);    // 3
+
+// Módulo y asignación
+x %= 2;            // equivale a: x = x % 2
+console.log(x);    // 1
+
+// Exponenciación y asignación
+x **= 5;           // equivale a: x = x ** 5
+console.log(x);    // 1
+                </pre>
+            </div>
+
+            <h3>Operadores de Incremento y Decremento</h3>
+            <div class="code-container">
+                <div class="code-title">Incremento y Decremento</div>
+                <pre>
+let contador = 5;
+
+// Post-incremento (usa el valor, luego incrementa)
+console.log(contador++);  // 5 (muestra 5, luego incrementa)
+console.log(contador);    // 6
+
+// Pre-incremento (incrementa, luego usa el valor)
+console.log(++contador);  // 7 (incrementa, luego muestra)
+console.log(contador);    // 7
+
+// Post-decremento
+console.log(contador--);  // 7 (muestra 7, luego decrementa)
+console.log(contador);    // 6
+
+// Pre-decremento
+console.log(--contador);  // 5 (decrementa, luego muestra)
+console.log(contador);    // 5
+
+// Ejemplo práctico: sistema de puntos
+let puntos = 100;
+console.log("Puntos iniciales:", puntos);
+puntos += 50;   // Gana puntos
+console.log("Después de ganar:", puntos);
+puntos -= 30;   // Pierde puntos
+console.log("Después de perder:", puntos);
+                </pre>
+            </div>
+
+            <h2>Operadores de Comparación</h2>
+            <p>Los operadores de comparación comparan dos valores y devuelven un valor booleano (<code>true</code> o <code>false</code>).</p>
+
+            <div class="code-container">
+                <div class="code-title">Comparaciones</div>
+                <pre>
+let edad = 20;
+let mayoriaEdad = 18;
+
+// Igual (compara solo valor)
+console.log(5 == "5");     // true
+
+// Estrictamente igual (compara valor y tipo)
+console.log(5 === "5");    // false
+console.log(5 === 5);      // true
+
+// Diferente
+console.log(5 != "5");     // false (solo compara valor)
+console.log(5 !== "5");    // true (compara valor y tipo)
+
+// Mayor que
+console.log(edad > mayoriaEdad);   // true
+
+// Menor que
+console.log(10 < 5);       // false
+
+// Mayor o igual que
+console.log(edad >= 18);   // true
+
+// Menor o igual que
+console.log(15 <= 20);     // true
+
+// Ejemplo práctico
+let notaFinal = 4.5;
+let notaMinima = 3.0;
+
+if (notaFinal >= notaMinima) {
+    console.log("¡Aprobaste!");  // Se ejecuta
+} else {
+    console.log("Reprobaste");
+}
+                </pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Importante:</strong> Siempre usa el operador de igualdad estricta (<code>===</code>) en lugar de <code>==</code> para evitar comportamientos inesperados debido a la conversión automática de tipos.
+            </div>
+
+            <h2>Operadores Lógicos</h2>
+            <p>Los operadores lógicos se usan para combinar o invertir expresiones booleanas.</p>
+
+            <h3>AND Lógico (&&)</h3>
+            <div class="code-container">
+                <div class="code-title">Operador AND</div>
+                <pre>
+// AND devuelve true solo si AMBAS condiciones son true
+let edad = 20;
+let tieneLicencia = true;
+
+// Ambas condiciones deben cumplirse
+if (edad >= 18 && tieneLicencia) {
+    console.log("Puede conducir");  // Se ejecuta
+}
+
+// Tabla de verdad AND
+console.log(true && true);    // true
+console.log(true && false);   // false
+console.log(false && true);   // false
+console.log(false && false);  // false
+
+// Ejemplo práctico: acceso a sistema
+let usuarioValido = true;
+let contrasenaCorrecta = true;
+
+if (usuarioValido && contrasenaCorrecta) {
+    console.log("Acceso concedido");
+} else {
+    console.log("Acceso denegado");
+}
+                </pre>
+            </div>
+
+            <h3>OR Lógico (||)</h3>
+            <div class="code-container">
+                <div class="code-title">Operador OR</div>
+                <pre>
+// OR devuelve true si AL MENOS UNA condición es true
+let esFinDeSemana = false;
+let esFeriado = true;
+
+if (esFinDeSemana || esFeriado) {
+    console.log("No hay clases");  // Se ejecuta
+}
+
+// Tabla de verdad OR
+console.log(true || true);     // true
+console.log(true || false);    // true
+console.log(false || true);    // true
+console.log(false || false);   // false
+
+// Ejemplo práctico: descuentos
+let esEstudiante = true;
+let esTercerEdad = false;
+
+if (esEstudiante || esTercerEdad) {
+    console.log("Tiene derecho a descuento");
+}
+
+// Operador OR como valor por defecto
+let nombreUsuario = "";
+let nombre = nombreUsuario || "Invitado";
+console.log(nombre);  // "Invitado"
+                </pre>
+            </div>
+
+            <h3>NOT Lógico (!)</h3>
+            <div class="code-container">
+                <div class="code-title">Operador NOT</div>
+                <pre>
+// NOT invierte el valor booleano
+let estaLloviendo = false;
+
+if (!estaLloviendo) {
+    console.log("Puedes salir sin paraguas");  // Se ejecuta
+}
+
+// Inversión de valores
+console.log(!true);     // false
+console.log(!false);    // true
+
+// Doble negación convierte a booleano
+console.log(!!"texto");  // true
+console.log(!!0);        // false
+console.log(!!null);     // false
+
+// Ejemplo práctico
+let juegoTerminado = false;
+
+while (!juegoTerminado) {
+    console.log("El juego continúa...");
+    juegoTerminado = true;  // Terminar el bucle
+}
+                </pre>
+            </div>
+
+            <h3>Combinación de Operadores Lógicos</h3>
+            <div class="code-container">
+                <div class="code-title">Operadores Combinados</div>
+                <pre>
+let edad = 25;
+let tieneLicencia = true;
+let tieneAuto = false;
+let tieneDinero = true;
+
+// Combinación compleja
+if ((edad >= 18 && tieneLicencia) && (tieneAuto || tieneDinero)) {
+    console.log("Puede ir de viaje");
+}
+
+// Precedencia de operadores
+// ! tiene mayor precedencia que && que tiene mayor que ||
+let resultado = !false && true || false;
+console.log(resultado);  // true
+
+// Uso de paréntesis para mayor claridad
+let resultado2 = (!false) && (true || false);
+console.log(resultado2);  // true
+
+// Ejemplo práctico: validación de formulario
+let nombre = "Santiago";
+let email = "santiago@email.com";
+let aceptaTerminos = true;
+
+let formularioValido = 
+    nombre.length > 0 && 
+    email.includes("@") && 
+    aceptaTerminos;
+
+if (formularioValido) {
+    console.log("Formulario válido. Enviando...");
+} else {
+    console.log("Por favor, completa todos los campos");
+}
+                </pre>
+            </div>
+
+            <h2>Operador Ternario</h2>
+            <p>El operador ternario es una forma abreviada de escribir un <code>if-else</code> simple.</p>
+
+            <div class="code-container">
+                <div class="code-title">Operador Ternario</div>
+                <pre>
+// Sintaxis: condicion ? valorSiTrue : valorSiFalse
+
+let edad = 20;
+let mensaje = edad >= 18 ? "Mayor de edad" : "Menor de edad";
+console.log(mensaje);  // "Mayor de edad"
+
+// Equivalente con if-else
+let mensaje2;
+if (edad >= 18) {
+    mensaje2 = "Mayor de edad";
+} else {
+    mensaje2 = "Menor de edad";
+}
+
+// Ejemplos prácticos
+let nota = 4.5;
+let estado = nota >= 3.0 ? "Aprobado" : "Reprobado";
+console.log(estado);  // "Aprobado"
+
+let hora = 14;
+let saludo = hora < 12 ? "Buenos días" : "Buenas tardes";
+console.log(saludo);  // "Buenas tardes"
+
+// Ternario anidado (no recomendado si es muy complejo)
+let puntos = 85;
+let calificacion = 
+    puntos >= 90 ? "A" :
+    puntos >= 80 ? "B" :
+    puntos >= 70 ? "C" :
+    puntos >= 60 ? "D" : "F";
+console.log(calificacion);  // "B"
+
+// En renderizado
+let usuario = "Santiago";
+let bienvenida = usuario ? `Hola, ${usuario}` : "Hola, Invitado";
+console.log(bienvenida);
+                </pre>
+            </div>
+
+            <h2>Operadores de Cadenas</h2>
+            <div class="code-container">
+                <div class="code-title">Concatenación de Strings</div>
+                <pre>
+// Concatenación con +
+let nombre = "Santiago";
+let apellido = "García";
+let nombreCompleto = nombre + " " + apellido;
+console.log(nombreCompleto);  // "Santiago García"
+
+// Concatenación con +=
+let mensaje = "Hola";
+mensaje += " ";
+mensaje += "mundo";
+console.log(mensaje);  // "Hola mundo"
+
+// Template literals (recomendado)
+let edad = 20;
+let presentacion = `Me llamo ${nombre} ${apellido} y tengo ${edad} años`;
+console.log(presentacion);
+
+// Repetir strings
+let guiones = "=".repeat(20);
+console.log(guiones);  // "===================="
+
+// Ejemplo práctico: construir HTML
+let titulo = "JavaScript";
+let html = `
+    <div class="card">
+        <h2>${titulo}</h2>
+        <p>Tutorial de programación</p>
+    </div>
+`;
+console.log(html);
+                </pre>
+            </div>
+
+            <h2>Operador Nullish Coalescing (??)</h2>
+            <div class="code-container">
+                <div class="code-title">Operador ??</div>
+                <pre>
+// ?? devuelve el segundo valor solo si el primero es null o undefined
+let nombre1 = null;
+let nombre2 = nombre1 ?? "Invitado";
+console.log(nombre2);  // "Invitado"
+
+// Diferencia con ||
+let cantidad = 0;
+let resultado1 = cantidad || 10;   // 10 (0 es falsy)
+let resultado2 = cantidad ?? 10;   // 0 (0 no es null ni undefined)
+console.log(resultado1, resultado2);
+
+// Ejemplo práctico
+let configuracion = {
+    timeout: 0,
+    debug: false
+};
+
+let timeout = configuracion.timeout ?? 5000;
+let debug = configuracion.debug ?? true;
+
+console.log("Timeout:", timeout);  // 0 (no se reemplaza)
+console.log("Debug:", debug);      // false (no se reemplaza)
+                </pre>
+            </div>
+
+            <h2>Operador Spread (...)</h2>
+            <div class="code-container">
+                <div class="code-title">Operador Spread</div>
+                <pre>
+// Spread con arrays
+let numeros1 = [1, 2, 3];
+let numeros2 = [4, 5, 6];
+let todosNumeros = [...numeros1, ...numeros2];
+console.log(todosNumeros);  // [1, 2, 3, 4, 5, 6]
+
+// Copiar array
+let original = [1, 2, 3];
+let copia = [...original];
+console.log(copia);  // [1, 2, 3]
+
+// Spread con objetos
+let persona = { nombre: "Santiago", edad: 20 };
+let personaCompleta = { ...persona, ciudad: "Bogotá" };
+console.log(personaCompleta);
+// { nombre: "Santiago", edad: 20, ciudad: "Bogotá" }
+
+// En funciones
+function sumar(a, b, c) {
+    return a + b + c;
+}
+let nums = [1, 2, 3];
+console.log(sumar(...nums));  // 6
+                </pre>
+            </div>
+
+            <h2>Precedencia de Operadores</h2>
+            <div class="info-box">
+                <strong>Orden de precedencia (de mayor a menor):</strong>
+                <ol>
+                    <li>Paréntesis <code>()</code></li>
+                    <li>Exponenciación <code>**</code></li>
+                    <li>Incremento/Decremento <code>++</code>, <code>--</code></li>
+                    <li>NOT lógico <code>!</code></li>
+                    <li>Multiplicación, División, Módulo <code>*</code>, <code>/</code>, <code>%</code></li>
+                    <li>Suma, Resta <code>+</code>, <code>-</code></li>
+                    <li>Comparación <code><</code>, <code>></code>, <code><=</code>, <code>>=</code></li>
+                    <li>Igualdad <code>==</code>, <code>===</code>, <code>!=</code>, <code>!==</code></li>
+                    <li>AND lógico <code>&&</code></li>
+                    <li>OR lógico <code>||</code></li>
+                    <li>Ternario <code>? :</code></li>
+                    <li>Asignación <code>=</code>, <code>+=</code>, <code>-=</code>, etc.</li>
+                </ol>
+            </div>
+
+            <div class="code-container">
+                <div class="code-title">Ejemplos de Precedencia</div>
+                <pre>
+// Sin paréntesis
+let resultado = 2 + 3 * 4;
+console.log(resultado);  // 14 (no 20)
+
+// Con paréntesis
+let resultado2 = (2 + 3) * 4;
+console.log(resultado2);  // 20
+
+// Ejemplo complejo
+let a = 5;
+let b = 10;
+let c = 15;
+let resultado3 = a + b * c / 3 - 2;
+console.log(resultado3);  // 53 (5 + 50 - 2)
+                </pre>
+            </div>
+
+            <h2>Ejemplo Práctico Completo</h2>
+            <div class="code-container">
+                <div class="code-title">Calculadora de Descuentos</div>
+                <pre>
+// Sistema de descuentos de una tienda
+let precioOriginal = 100;
+let esEstudiante = true;
+let esPrimeraCompra = false;
+let cantidadProductos = 3;
+
+// Descuento por ser estudiante (10%)
+let descuentoEstudiante = esEstudiante ? 0.10 : 0;
+
+// Descuento por primera compra (5%)
+let descuentoPrimeraCompra = esPrimeraCompra ? 0.05 : 0;
+
+// Descuento por cantidad (15% si compra 3 o más)
+let descuentoCantidad = cantidadProductos >= 3 ? 0.15 : 0;
+
+// Calcular descuento total
+let descuentoTotal = descuentoEstudiante + descuentoPrimeraCompra + descuentoCantidad;
+
+// Calcular precio final
+let precioConDescuento = precioOriginal - (precioOriginal * descuentoTotal);
+let precioTotal = precioConDescuento * cantidadProductos;
+
+// Mostrar resultados
+console.log("=== CALCULADORA DE DESCUENTOS ===");
+console.log("Precio original:", "$" + precioOriginal);
+console.log("Cantidad:", cantidadProductos);
+console.log("Descuento estudiante:", (descuentoEstudiante * 100) + "%");
+console.log("Descuento primera compra:", (descuentoPrimeraCompra * 100) + "%");
+console.log("Descuento por cantidad:", (descuentoCantidad * 100) + "%");
+console.log("Descuento total:", (descuentoTotal * 100) + "%");
+console.log("Precio con descuento:", "$" + precioConDescuento.toFixed(2));
+console.log("TOTAL A PAGAR:", "$" + precioTotal.toFixed(2));
+
+// Mensaje final
+let mensaje = precioTotal < 200 ? "¡Gran oferta!" : "Precio regular";
+console.log(mensaje);
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Resumen:</strong>
+                <ul>
+                    <li>Operadores aritméticos: +, -, *, /, %, **</li>
+                    <li>Operadores de comparación: ===, !==, <, >, <=, >=</li>
+                    <li>Operadores lógicos: &&, ||, !</li>
+                    <li>Siempre usa === en lugar de ==</li>
+                    <li>Usa paréntesis para mayor claridad en expresiones complejas</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="tipos-datos.html" class="nav-button prev">Anterior</a>
+            <a href="condicionales.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo -->
+  <rect width="400" height="300" fill="#f5f7fa"/>
+  
+  <!-- Navegador -->
+  <rect x="50" y="30" width="300" height="240" fill="#ffffff" rx="5" stroke="#667eea" stroke-width="3"/>
+  <rect x="50" y="30" width="300" height="30" fill="#667eea" rx="5"/>
+  <circle cx="70" cy="45" r="5" fill="#ff5f56"/>
+  <circle cx="90" cy="45" r="5" fill="#ffbd2e"/>
+  <circle cx="110" cy="45" r="5" fill="#27c93f"/>
+  
+  <!-- HTML Structure -->
+  <text x="200" y="90" font-family="monospace" font-size="14" fill="#333" text-anchor="middle">&lt;html&gt;</text>
+  
+  <text x="200" y="115" font-family="monospace" font-size="12" fill="#666" text-anchor="middle">&lt;head&gt;&lt;/head&gt;</text>
+  
+  <rect x="130" y="130" width="140" height="110" fill="#f0f4f8" rx="5" stroke="#4facfe" stroke-width="2"/>
+  <text x="200" y="150" font-family="monospace" font-size="12" fill="#666" text-anchor="middle">&lt;body&gt;</text>
+  
+  <rect x="150" y="160" width="100" height="25" fill="#43e97b" rx="3"/>
+  <text x="200" y="178" font-family="monospace" font-size="11" fill="#fff" text-anchor="middle">&lt;div&gt;</text>
+  
+  <rect x="160" y="195" width="80" height="20" fill="#f093fb" rx="3"/>
+  <text x="200" y="209" font-family="monospace" font-size="10" fill="#fff" text-anchor="middle">&lt;p&gt;</text>
+  
+  <text x="200" y="235" font-family="monospace" font-size="12" fill="#666" text-anchor="middle">&lt;/body&gt;</text>
+  
+  <text x="200" y="258" font-family="monospace" font-size="14" fill="#333" text-anchor="middle">&lt;/html&gt;</text>
+</svg>
+

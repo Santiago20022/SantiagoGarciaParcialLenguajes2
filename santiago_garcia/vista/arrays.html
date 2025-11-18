@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html" class="active">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Arrays en JavaScript</h1>
+            <p class="subtitle">Listas y arreglos de datos</p>
+            <div class="image-container">
+                <img src="../Assets/imagenes/arrays-concept.svg" alt="Arrays">
+            </div>
+        </header>
+
+        <section class="content-section">
+            <h2>¿Qué es un Array?</h2>
+            <p>Un array es una estructura de datos que permite almacenar múltiples valores en una sola variable. Los arrays en JavaScript son dinámicos y pueden contener diferentes tipos de datos.</p>
+
+            <div class="info-box">
+                <strong>Características de los Arrays:</strong>
+                <ul>
+                    <li>Almacenan múltiples valores en una sola variable</li>
+                    <li>Los elementos se acceden por índice (empezando en 0)</li>
+                    <li>Pueden contener cualquier tipo de dato</li>
+                    <li>Tamaño dinámico (crecen y decrecen automáticamente)</li>
+                </ul>
+            </div>
+
+            <h2>Crear Arrays</h2>
+            <div class="code-container">
+                <div class="code-title">Formas de crear arrays</div>
+                <pre>
+// Array vacío
+let vacio = [];
+
+// Array con valores iniciales
+let numeros = [1, 2, 3, 4, 5];
+let frutas = ["Manzana", "Banana", "Naranja"];
+
+// Array con diferentes tipos de datos
+let mixto = [1, "texto", true, null, { nombre: "Santiago" }];
+
+// Usando el constructor Array
+let arr1 = new Array();        // []
+let arr2 = new Array(5);       // [empty × 5]
+let arr3 = new Array(1, 2, 3); // [1, 2, 3]
+
+// Array multidimensional (matriz)
+let matriz = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+];
+
+console.log(numeros);    // [1, 2, 3, 4, 5]
+console.log(frutas);     // ["Manzana", "Banana", "Naranja"]
+console.log(mixto);      // [1, "texto", true, null, {…}]
+console.log(matriz[0]);  // [1, 2, 3]
+                </pre>
+            </div>
+
+            <h2>Acceder a Elementos</h2>
+            <div class="code-container">
+                <div class="code-title">Índices y acceso</div>
+                <pre>
+let frutas = ["Manzana", "Banana", "Naranja", "Uva", "Pera"];
+
+// Acceder por índice (empezando en 0)
+console.log(frutas[0]);  // "Manzana"
+console.log(frutas[1]);  // "Banana"
+console.log(frutas[4]);  // "Pera"
+
+// Último elemento
+console.log(frutas[frutas.length - 1]);  // "Pera"
+
+// Índices negativos no funcionan directamente en JS
+// console.log(frutas[-1]);  // undefined
+
+// Modificar elementos
+frutas[1] = "Mango";
+console.log(frutas);  // ["Manzana", "Mango", "Naranja", "Uva", "Pera"]
+
+// Longitud del array
+console.log(frutas.length);  // 5
+
+// Acceder a matriz
+let matriz = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+];
+
+console.log(matriz[0][0]);  // 1
+console.log(matriz[1][2]);  // 6
+console.log(matriz[2][1]);  // 8
+                </pre>
+            </div>
+
+            <h2>Métodos para Agregar y Eliminar</h2>
+
+            <h3>push() y pop()</h3>
+            <div class="code-container">
+                <div class="code-title">Agregar/Eliminar al final</div>
+                <pre>
+let frutas = ["Manzana", "Banana"];
+
+// push(): agregar al final
+frutas.push("Naranja");
+console.log(frutas);  // ["Manzana", "Banana", "Naranja"]
+
+frutas.push("Uva", "Pera");
+console.log(frutas);  // ["Manzana", "Banana", "Naranja", "Uva", "Pera"]
+
+// pop(): eliminar del final
+let ultimaFruta = frutas.pop();
+console.log(ultimaFruta);  // "Pera"
+console.log(frutas);       // ["Manzana", "Banana", "Naranja", "Uva"]
+
+// Ejemplo: pila (stack)
+let pila = [];
+pila.push(1);
+pila.push(2);
+pila.push(3);
+console.log(pila);        // [1, 2, 3]
+console.log(pila.pop());  // 3
+console.log(pila.pop());  // 2
+console.log(pila);        // [1]
+                </pre>
+            </div>
+
+            <h3>unshift() y shift()</h3>
+            <div class="code-container">
+                <div class="code-title">Agregar/Eliminar al inicio</div>
+                <pre>
+let frutas = ["Naranja", "Uva"];
+
+// unshift(): agregar al inicio
+frutas.unshift("Manzana");
+console.log(frutas);  // ["Manzana", "Naranja", "Uva"]
+
+frutas.unshift("Pera", "Banana");
+console.log(frutas);  // ["Pera", "Banana", "Manzana", "Naranja", "Uva"]
+
+// shift(): eliminar del inicio
+let primeraFruta = frutas.shift();
+console.log(primeraFruta);  // "Pera"
+console.log(frutas);        // ["Banana", "Manzana", "Naranja", "Uva"]
+
+// Ejemplo: cola (queue)
+let cola = [];
+cola.push("Cliente 1");
+cola.push("Cliente 2");
+cola.push("Cliente 3");
+console.log("Atendiendo:", cola.shift());  // "Cliente 1"
+console.log("Atendiendo:", cola.shift());  // "Cliente 2"
+console.log("En espera:", cola);           // ["Cliente 3"]
+                </pre>
+            </div>
+
+            <h2>Métodos de Búsqueda</h2>
+            <div class="code-container">
+                <div class="code-title">indexOf, includes, find</div>
+                <pre>
+let numeros = [10, 20, 30, 40, 50, 30];
+
+// indexOf(): encuentra el índice de un elemento
+console.log(numeros.indexOf(30));     // 2
+console.log(numeros.indexOf(100));    // -1 (no encontrado)
+
+// lastIndexOf(): encuentra el último índice
+console.log(numeros.lastIndexOf(30)); // 5
+
+// includes(): verifica si existe un elemento
+console.log(numeros.includes(40));    // true
+console.log(numeros.includes(100));   // false
+
+// find(): encuentra el primer elemento que cumple condición
+let estudiantes = [
+    { nombre: "Ana", nota: 4.5 },
+    { nombre: "Luis", nota: 3.2 },
+    { nombre: "María", nota: 4.8 }
+];
+
+let estudiante = estudiantes.find(est => est.nombre === "Luis");
+console.log(estudiante);  // { nombre: "Luis", nota: 3.2 }
+
+// findIndex(): encuentra el índice
+let indice = estudiantes.findIndex(est => est.nota > 4.0);
+console.log(indice);  // 0 (Ana es la primera con nota > 4.0)
+
+// some(): verifica si al menos uno cumple condición
+let hayAprobados = estudiantes.some(est => est.nota >= 3.0);
+console.log(hayAprobados);  // true
+
+// every(): verifica si todos cumplen condición
+let todosAprobaron = estudiantes.every(est => est.nota >= 3.0);
+console.log(todosAprobaron);  // true
+                </pre>
+            </div>
+
+            <h2>Métodos de Transformación</h2>
+
+            <h3>map() - Transformar Elementos</h3>
+            <div class="code-container">
+                <div class="code-title">Método map</div>
+                <pre>
+// map() crea un nuevo array transformando cada elemento
+let numeros = [1, 2, 3, 4, 5];
+
+let dobles = numeros.map(n => n * 2);
+console.log(dobles);  // [2, 4, 6, 8, 10]
+
+let cuadrados = numeros.map(n => n ** 2);
+console.log(cuadrados);  // [1, 4, 9, 16, 25]
+
+// Con objetos
+let productos = [
+    { nombre: "Laptop", precio: 1000 },
+    { nombre: "Mouse", precio: 25 },
+    { nombre: "Teclado", precio: 75 }
+];
+
+let nombres = productos.map(p => p.nombre);
+console.log(nombres);  // ["Laptop", "Mouse", "Teclado"]
+
+let preciosConIVA = productos.map(p => ({
+    ...p,
+    precioConIVA: p.precio * 1.19
+}));
+console.log(preciosConIVA);
+
+// Con índice
+let numerados = ["A", "B", "C"].map((letra, i) => `${i + 1}. ${letra}`);
+console.log(numerados);  // ["1. A", "2. B", "3. C"]
+                </pre>
+            </div>
+
+            <h3>filter() - Filtrar Elementos</h3>
+            <div class="code-container">
+                <div class="code-title">Método filter</div>
+                <pre>
+// filter() crea un nuevo array con elementos que cumplen condición
+let numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+let pares = numeros.filter(n => n % 2 === 0);
+console.log(pares);  // [2, 4, 6, 8, 10]
+
+let mayoresQue5 = numeros.filter(n => n > 5);
+console.log(mayoresQue5);  // [6, 7, 8, 9, 10]
+
+// Con objetos
+let estudiantes = [
+    { nombre: "Ana", nota: 4.5, asistencia: 90 },
+    { nombre: "Luis", nota: 3.2, asistencia: 85 },
+    { nombre: "María", nota: 4.8, asistencia: 95 },
+    { nombre: "Carlos", nota: 2.5, asistencia: 70 }
+];
+
+let aprobados = estudiantes.filter(est => est.nota >= 3.0);
+console.log("Aprobados:", aprobados.length);
+
+let excelentes = estudiantes.filter(est => est.nota >= 4.5 && est.asistencia >= 90);
+console.log("Excelentes:", excelentes);
+
+// Filtrar valores únicos
+let numeros2 = [1, 2, 2, 3, 3, 3, 4, 5, 5];
+let unicos = numeros2.filter((n, i, arr) => arr.indexOf(n) === i);
+console.log(unicos);  // [1, 2, 3, 4, 5]
+                </pre>
+            </div>
+
+            <h3>reduce() - Reducir a un Valor</h3>
+            <div class="code-container">
+                <div class="code-title">Método reduce</div>
+                <pre>
+// reduce() reduce el array a un solo valor
+let numeros = [1, 2, 3, 4, 5];
+
+// Sumar todos los números
+let suma = numeros.reduce((total, n) => total + n, 0);
+console.log("Suma:", suma);  // 15
+
+// Multiplicar todos
+let producto = numeros.reduce((total, n) => total * n, 1);
+console.log("Producto:", producto);  // 120
+
+// Encontrar el mayor
+let mayor = numeros.reduce((max, n) => n > max ? n : max, numeros[0]);
+console.log("Mayor:", mayor);  // 5
+
+// Contar ocurrencias
+let frutas = ["manzana", "banana", "manzana", "naranja", "banana", "manzana"];
+let conteo = frutas.reduce((obj, fruta) => {
+    obj[fruta] = (obj[fruta] || 0) + 1;
+    return obj;
+}, {});
+console.log(conteo);  // { manzana: 3, banana: 2, naranja: 1 }
+
+// Agrupar por propiedad
+let estudiantes = [
+    { nombre: "Ana", curso: "A" },
+    { nombre: "Luis", curso: "B" },
+    { nombre: "María", curso: "A" },
+    { nombre: "Carlos", curso: "B" }
+];
+
+let porCurso = estudiantes.reduce((grupos, est) => {
+    if (!grupos[est.curso]) {
+        grupos[est.curso] = [];
+    }
+    grupos[est.curso].push(est.nombre);
+    return grupos;
+}, {});
+console.log(porCurso);  // { A: ["Ana", "María"], B: ["Luis", "Carlos"] }
+                </pre>
+            </div>
+
+            <h2>Otros Métodos Útiles</h2>
+            <div class="code-container">
+                <div class="code-title">slice, splice, concat, join</div>
+                <pre>
+// slice(): extraer una porción (no modifica el original)
+let frutas = ["Manzana", "Banana", "Naranja", "Uva", "Pera"];
+let algunas = frutas.slice(1, 3);
+console.log(algunas);  // ["Banana", "Naranja"]
+console.log(frutas);   // Original sin cambios
+
+// splice(): insertar/eliminar elementos (modifica el original)
+let numeros = [1, 2, 3, 4, 5];
+numeros.splice(2, 1);  // Eliminar 1 elemento en posición 2
+console.log(numeros);  // [1, 2, 4, 5]
+
+numeros.splice(2, 0, 99, 100);  // Insertar en posición 2
+console.log(numeros);  // [1, 2, 99, 100, 4, 5]
+
+numeros.splice(1, 2, "X", "Y");  // Reemplazar 2 elementos
+console.log(numeros);  // [1, "X", "Y", 100, 4, 5]
+
+// concat(): combinar arrays (no modifica originales)
+let arr1 = [1, 2, 3];
+let arr2 = [4, 5, 6];
+let combinado = arr1.concat(arr2);
+console.log(combinado);  // [1, 2, 3, 4, 5, 6]
+
+// join(): convertir array a string
+let palabras = ["Hola", "mundo", "JavaScript"];
+let frase = palabras.join(" ");
+console.log(frase);  // "Hola mundo JavaScript"
+
+let numeros2 = [1, 2, 3, 4, 5];
+console.log(numeros2.join("-"));  // "1-2-3-4-5"
+console.log(numeros2.join(""));   // "12345"
+
+// split(): convertir string a array (método de String)
+let texto = "Manzana,Banana,Naranja";
+let frutasArray = texto.split(",");
+console.log(frutasArray);  // ["Manzana", "Banana", "Naranja"]
+                </pre>
+            </div>
+
+            <h2>Ordenar Arrays</h2>
+            <div class="code-container">
+                <div class="code-title">sort y reverse</div>
+                <pre>
+// sort(): ordenar elementos (modifica el original)
+let frutas = ["Naranja", "Manzana", "Banana", "Uva"];
+frutas.sort();
+console.log(frutas);  // ["Banana", "Manzana", "Naranja", "Uva"]
+
+// Ordenar números (requiere función comparadora)
+let numeros = [10, 5, 40, 25, 1000, 1];
+
+// Cuidado: sort() convierte a strings por defecto
+numeros.sort();
+console.log(numeros);  // [1, 10, 1000, 25, 40, 5] (incorrecto)
+
+// Correcto: orden ascendente
+numeros.sort((a, b) => a - b);
+console.log(numeros);  // [1, 5, 10, 25, 40, 1000]
+
+// Orden descendente
+numeros.sort((a, b) => b - a);
+console.log(numeros);  // [1000, 40, 25, 10, 5, 1]
+
+// Ordenar objetos
+let estudiantes = [
+    { nombre: "Luis", nota: 3.2 },
+    { nombre: "Ana", nota: 4.5 },
+    { nombre: "María", nota: 4.8 },
+    { nombre: "Carlos", nota: 2.5 }
+];
+
+// Por nota (ascendente)
+estudiantes.sort((a, b) => a.nota - b.nota);
+console.log("Por nota:", estudiantes);
+
+// Por nombre (alfabético)
+estudiantes.sort((a, b) => a.nombre.localeCompare(b.nombre));
+console.log("Por nombre:", estudiantes);
+
+// reverse(): invertir el orden
+let arr = [1, 2, 3, 4, 5];
+arr.reverse();
+console.log(arr);  // [5, 4, 3, 2, 1]
+                </pre>
+            </div>
+
+            <h2>Spread Operator y Destructuring</h2>
+            <div class="code-container">
+                <div class="code-title">Operaciones modernas</div>
+                <pre>
+// Spread operator: expandir array
+let arr1 = [1, 2, 3];
+let arr2 = [4, 5, 6];
+let combinado = [...arr1, ...arr2];
+console.log(combinado);  // [1, 2, 3, 4, 5, 6]
+
+// Copiar array
+let original = [1, 2, 3];
+let copia = [...original];
+copia.push(4);
+console.log("Original:", original);  // [1, 2, 3]
+console.log("Copia:", copia);        // [1, 2, 3, 4]
+
+// Agregar elementos
+let numeros = [2, 3, 4];
+let masNumeros = [1, ...numeros, 5, 6];
+console.log(masNumeros);  // [1, 2, 3, 4, 5, 6]
+
+// Destructuring: extraer valores
+let frutas = ["Manzana", "Banana", "Naranja"];
+let [primera, segunda, tercera] = frutas;
+console.log(primera);   // "Manzana"
+console.log(segunda);   // "Banana"
+
+// Omitir elementos
+let [, , tercero] = frutas;
+console.log(tercero);  // "Naranja"
+
+// Rest en destructuring
+let [primero, ...resto] = frutas;
+console.log(primero);  // "Manzana"
+console.log(resto);    // ["Banana", "Naranja"]
+
+// Valores por defecto
+let [a, b, c, d = "Pera"] = frutas;
+console.log(d);  // "Pera"
+
+// Intercambiar variables
+let x = 1, y = 2;
+[x, y] = [y, x];
+console.log(x, y);  // 2, 1
+                </pre>
+            </div>
+
+            <h2>Ejemplo Práctico Completo</h2>
+            <div class="code-container">
+                <div class="code-title">Sistema de Gestión de Tareas</div>
+                <pre>
+// Sistema de gestión de tareas (To-Do List)
+
+let tareas = [
+    { id: 1, titulo: "Estudiar JavaScript", completada: false, prioridad: "alta" },
+    { id: 2, titulo: "Hacer ejercicio", completada: true, prioridad: "media" },
+    { id: 3, titulo: "Comprar víveres", completada: false, prioridad: "alta" },
+    { id: 4, titulo: "Leer libro", completada: false, prioridad: "baja" },
+    { id: 5, titulo: "Proyecto final", completada: false, prioridad: "alta" }
+];
+
+console.log("=== SISTEMA DE GESTIÓN DE TAREAS ===\n");
+
+// 1. Mostrar todas las tareas
+console.log("1. TODAS LAS TAREAS:");
+tareas.forEach((tarea, i) => {
+    let estado = tarea.completada ? "[X]" : "[ ]";
+    console.log(`${estado} ${tarea.titulo} [${tarea.prioridad}]`);
+});
+
+// 2. Filtrar tareas pendientes
+let pendientes = tareas.filter(t => !t.completada);
+console.log(`\n2. TAREAS PENDIENTES: ${pendientes.length}`);
+pendientes.forEach(t => console.log(`   - ${t.titulo}`));
+
+// 3. Tareas de alta prioridad pendientes
+let altaPrioridad = tareas.filter(t => !t.completada && t.prioridad === "alta");
+console.log(`\n3. ALTA PRIORIDAD: ${altaPrioridad.length}`);
+altaPrioridad.forEach(t => console.log(`   URGENTE: ${t.titulo}`));
+
+// 4. Completar una tarea
+function completarTarea(id) {
+    let tarea = tareas.find(t => t.id === id);
+    if (tarea) {
+        tarea.completada = true;
+        console.log(`Tarea completada: ${tarea.titulo}`);
+    }
+}
+
+console.log("\n4. COMPLETANDO TAREA:");
+completarTarea(3);
+
+// 5. Agregar nueva tarea
+function agregarTarea(titulo, prioridad = "media") {
+    let nuevaTarea = {
+        id: tareas.length + 1,
+        titulo,
+        completada: false,
+        prioridad
+    };
+    tareas.push(nuevaTarea);
+    console.log(`Nueva tarea agregada: ${titulo}`);
+}
+
+console.log("\n5. AGREGANDO TAREA:");
+agregarTarea("Practicar código", "alta");
+
+// 6. Estadísticas
+let totalTareas = tareas.length;
+let completadas = tareas.filter(t => t.completada).length;
+let porcentaje = ((completadas / totalTareas) * 100).toFixed(1);
+
+console.log("\n6. ESTADÍSTICAS:");
+console.log(`   Total: ${totalTareas}`);
+console.log(`   Completadas: ${completadas}`);
+console.log(`   Pendientes: ${totalTareas - completadas}`);
+console.log(`   Progreso: ${porcentaje}%`);
+
+// 7. Ordenar por prioridad
+let prioridades = { alta: 1, media: 2, baja: 3 };
+let ordenadas = [...tareas].sort((a, b) => {
+    if (a.completada !== b.completada) {
+        return a.completada ? 1 : -1;
+    }
+    return prioridades[a.prioridad] - prioridades[b.prioridad];
+});
+
+console.log("\n7. TAREAS ORDENADAS:");
+ordenadas.forEach(t => {
+    let estado = t.completada ? "[X]" : "[ ]";
+    console.log(`${estado} [${t.prioridad}] ${t.titulo}`);
+});
+
+// 8. Resumen por prioridad
+let porPrioridad = tareas.reduce((resumen, tarea) => {
+    if (!resumen[tarea.prioridad]) {
+        resumen[tarea.prioridad] = { total: 0, pendientes: 0 };
+    }
+    resumen[tarea.prioridad].total++;
+    if (!tarea.completada) {
+        resumen[tarea.prioridad].pendientes++;
+    }
+    return resumen;
+}, {});
+
+console.log("\n8. RESUMEN POR PRIORIDAD:");
+for (let [prioridad, datos] of Object.entries(porPrioridad)) {
+    console.log(`   ${prioridad}: ${datos.total} total, ${datos.pendientes} pendientes`);
+}
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Mejores Prácticas:</strong>
+                <ul>
+                    <li>Usa <code>const</code> para arrays que no serán reasignados</li>
+                    <li>Prefiere métodos inmutables (map, filter) sobre mutables (push, splice)</li>
+                    <li>Usa spread operator para copiar arrays</li>
+                    <li>Usa destructuring para extraer valores de forma elegante</li>
+                    <li>Encadena métodos para operaciones complejas</li>
+                    <li>Usa arrow functions en callbacks para mayor claridad</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="funciones.html" class="nav-button prev">Anterior</a>
+            <a href="objetos.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

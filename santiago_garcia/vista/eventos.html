@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html" class="active">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Eventos en JavaScript</h1>
+            <p class="subtitle">Como detectar clicks y acciones del usuario</p>
+        </header>
+
+        <section class="content-section">
+            <h2>Qué son los Eventos</h2>
+            <p>Los eventos son acciones que ocurren en la página web, como clicks, movimientos del mouse, pulsaciones de teclas, etc. JavaScript puede detectar estos eventos y ejecutar código en respuesta.</p>
+
+            <h2>Agregar Event Listeners</h2>
+            <div class="code-container">
+                <div class="code-title">addEventListener</div>
+                <pre>
+let boton = document.querySelector('#miBoton');
+
+// Forma moderna (recomendada)
+boton.addEventListener('click', function() {
+    console.log('Botón clickeado');
+});
+
+// Con función separada
+function manejarClick() {
+    console.log('Click manejado');
+}
+boton.addEventListener('click', manejarClick);
+
+// Con arrow function
+boton.addEventListener('click', () => {
+    console.log('Click con arrow function');
+});
+
+// Múltiples listeners en el mismo evento
+boton.addEventListener('click', function() {
+    console.log('Primer listener');
+});
+boton.addEventListener('click', function() {
+    console.log('Segundo listener');
+});
+
+// Remover listener
+function temp() {
+    console.log('Temporal');
+}
+boton.addEventListener('click', temp);
+boton.removeEventListener('click', temp);
+                </pre>
+            </div>
+
+            <h2>Eventos del Mouse</h2>
+            <div class="code-container">
+                <div class="code-title">Click, hover y más</div>
+                <pre>
+let elemento = document.querySelector('.caja');
+
+// Click
+elemento.addEventListener('click', function() {
+    console.log('Click simple');
+});
+
+// Doble click
+elemento.addEventListener('dblclick', function() {
+    console.log('Doble click');
+});
+
+// Mouse entra
+elemento.addEventListener('mouseenter', function() {
+    console.log('Mouse entró');
+    this.style.backgroundColor = 'blue';
+});
+
+// Mouse sale
+elemento.addEventListener('mouseleave', function() {
+    console.log('Mouse salió');
+    this.style.backgroundColor = 'gray';
+});
+
+// Mouse se mueve
+elemento.addEventListener('mousemove', function(e) {
+    console.log('X: ' + e.clientX + ', Y: ' + e.clientY);
+});
+
+// Mouse presionado
+elemento.addEventListener('mousedown', function() {
+    console.log('Mouse presionado');
+});
+
+// Mouse soltado
+elemento.addEventListener('mouseup', function() {
+    console.log('Mouse soltado');
+});
+
+// Ejemplo práctico: cambiar color al pasar el mouse
+let cajas = document.querySelectorAll('.caja');
+
+cajas.forEach(caja => {
+    caja.addEventListener('mouseenter', function() {
+        this.style.backgroundColor = 'lightblue';
+    });
+    
+    caja.addEventListener('mouseleave', function() {
+        this.style.backgroundColor = '';
+    });
+});
+                </pre>
+            </div>
+
+            <h2>Eventos del Teclado</h2>
+            <div class="code-container">
+                <div class="code-title">Detectar teclas presionadas</div>
+                <pre>
+let input = document.querySelector('#miInput');
+
+// Tecla presionada
+input.addEventListener('keydown', function(e) {
+    console.log('Tecla presionada: ' + e.key);
+});
+
+// Tecla soltada
+input.addEventListener('keyup', function(e) {
+    console.log('Tecla soltada: ' + e.key);
+});
+
+// Al escribir (después de que el valor cambia)
+input.addEventListener('keypress', function(e) {
+    console.log('Tecla: ' + e.key);
+});
+
+// Detectar tecla específica
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        console.log('Enter presionado');
+    }
+    
+    if (e.key === 'Escape') {
+        console.log('Escape presionado');
+    }
+    
+    if (e.key === ' ') {
+        console.log('Espacio presionado');
+    }
+});
+
+// Con códigos de tecla
+document.addEventListener('keydown', function(e) {
+    console.log('Código: ' + e.keyCode);
+    console.log('Key: ' + e.key);
+    console.log('Code: ' + e.code);
+});
+
+// Detectar modificadores
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey) {
+        console.log('Ctrl presionado');
+    }
+    if (e.shiftKey) {
+        console.log('Shift presionado');
+    }
+    if (e.altKey) {
+        console.log('Alt presionado');
+    }
+});
+
+// Ejemplo: contador de caracteres
+let textarea = document.querySelector('#texto');
+let contador = document.querySelector('#contador');
+
+textarea.addEventListener('input', function() {
+    contador.textContent = this.value.length;
+});
+                </pre>
+            </div>
+
+            <h2>Eventos de Formularios</h2>
+            <div class="code-container">
+                <div class="code-title">Submit, change, input</div>
+                <pre>
+let formulario = document.querySelector('#miFormulario');
+let input = document.querySelector('#email');
+let select = document.querySelector('#pais');
+
+// Submit del formulario
+formulario.addEventListener('submit', function(e) {
+    e.preventDefault();  // Prevenir envío por defecto
+    console.log('Formulario enviado');
+    
+    // Obtener valores
+    let email = document.querySelector('#email').value;
+    let password = document.querySelector('#password').value;
+    
+    console.log('Email:', email);
+    console.log('Password:', password);
+});
+
+// Input cambia (en tiempo real)
+input.addEventListener('input', function() {
+    console.log('Valor actual:', this.value);
+});
+
+// Cambio completado (al perder foco)
+input.addEventListener('change', function() {
+    console.log('Cambio guardado:', this.value);
+});
+
+// Focus y blur
+input.addEventListener('focus', function() {
+    this.style.borderColor = 'blue';
+});
+
+input.addEventListener('blur', function() {
+    this.style.borderColor = '';
+});
+
+// Select cambia
+select.addEventListener('change', function() {
+    console.log('País seleccionado:', this.value);
+});
+
+// Checkbox
+let checkbox = document.querySelector('#acepto');
+checkbox.addEventListener('change', function() {
+    console.log('Marcado:', this.checked);
+});
+
+// Validación en tiempo real
+let emailInput = document.querySelector('#email');
+let mensaje = document.querySelector('#mensaje');
+
+emailInput.addEventListener('input', function() {
+    if (this.value.includes('@')) {
+        mensaje.textContent = 'Email válido';
+        mensaje.style.color = 'green';
+    } else {
+        mensaje.textContent = 'Email inválido';
+        mensaje.style.color = 'red';
+    }
+});
+                </pre>
+            </div>
+
+            <h2>El Objeto Event</h2>
+            <div class="code-container">
+                <div class="code-title">Propiedades del evento</div>
+                <pre>
+let elemento = document.querySelector('#elemento');
+
+elemento.addEventListener('click', function(event) {
+    // El elemento que disparó el evento
+    console.log(event.target);
+    
+    // El elemento que tiene el listener
+    console.log(event.currentTarget);
+    console.log(this);  // Igual a currentTarget
+    
+    // Tipo de evento
+    console.log(event.type);  // "click"
+    
+    // Posición del mouse
+    console.log('X:', event.clientX);
+    console.log('Y:', event.clientY);
+    
+    // Prevenir comportamiento por defecto
+    event.preventDefault();
+    
+    // Detener propagación
+    event.stopPropagation();
+    
+    // Timestamp
+    console.log(event.timeStamp);
+});
+
+// Ejemplo práctico: prevenir enlace
+let enlace = document.querySelector('a');
+enlace.addEventListener('click', function(e) {
+    e.preventDefault();
+    console.log('Enlace bloqueado');
+});
+
+// Obtener elemento clickeado
+document.addEventListener('click', function(e) {
+    console.log('Clickeaste:', e.target.tagName);
+    console.log('ID:', e.target.id);
+    console.log('Clases:', e.target.className);
+});
+                </pre>
+            </div>
+
+            <h2>Event Bubbling y Capturing</h2>
+            <div class="code-container">
+                <div class="code-title">Propagación de eventos</div>
+                <pre>
+// HTML:
+// &lt;div id="padre"&gt;
+//   &lt;div id="hijo"&gt;
+//     &lt;button id="boton"&gt;Click&lt;/button&gt;
+//   &lt;/div&gt;
+// &lt;/div&gt;
+
+let padre = document.querySelector('#padre');
+let hijo = document.querySelector('#hijo');
+let boton = document.querySelector('#boton');
+
+// Bubbling (por defecto): de adentro hacia afuera
+boton.addEventListener('click', function(e) {
+    console.log('Botón clickeado');
+});
+
+hijo.addEventListener('click', function(e) {
+    console.log('Hijo clickeado');
+});
+
+padre.addEventListener('click', function(e) {
+    console.log('Padre clickeado');
+});
+
+// Al hacer click en el botón se imprimen los 3 en orden
+
+// Detener propagación
+boton.addEventListener('click', function(e) {
+    e.stopPropagation();
+    console.log('Solo botón, sin propagación');
+});
+
+// Capturing: de afuera hacia adentro (tercer parámetro true)
+padre.addEventListener('click', function() {
+    console.log('Padre primero');
+}, true);
+
+hijo.addEventListener('click', function() {
+    console.log('Hijo segundo');
+}, true);
+
+boton.addEventListener('click', function() {
+    console.log('Botón último');
+}, true);
+                </pre>
+            </div>
+
+            <h2>Event Delegation</h2>
+            <div class="code-container">
+                <div class="code-title">Delegar eventos al padre</div>
+                <pre>
+// En lugar de agregar listener a cada elemento
+// Agregar uno solo al padre
+
+let lista = document.querySelector('#lista');
+
+// Mal enfoque: listener por cada item
+let items = document.querySelectorAll('li');
+items.forEach(item => {
+    item.addEventListener('click', function() {
+        console.log(this.textContent);
+    });
+});
+
+// Buen enfoque: un solo listener en el padre
+lista.addEventListener('click', function(e) {
+    if (e.target.tagName === 'LI') {
+        console.log(e.target.textContent);
+        e.target.classList.toggle('activo');
+    }
+});
+
+// Ventaja: funciona con elementos agregados dinámicamente
+let botonAgregar = document.querySelector('#agregar');
+botonAgregar.addEventListener('click', function() {
+    let nuevoItem = document.createElement('li');
+    nuevoItem.textContent = 'Nuevo item';
+    lista.appendChild(nuevoItem);
+    // El evento ya funciona sin agregar listener nuevo
+});
+
+// Ejemplo práctico: tabla con filas clicables
+let tabla = document.querySelector('#tabla');
+
+tabla.addEventListener('click', function(e) {
+    let fila = e.target.closest('tr');
+    if (fila) {
+        console.log('Fila clickeada:', fila.dataset.id);
+    }
+});
+                </pre>
+            </div>
+
+            <h2>Otros Eventos Útiles</h2>
+            <div class="code-container">
+                <div class="code-title">Window y document events</div>
+                <pre>
+// Cuando la página termina de cargar
+window.addEventListener('load', function() {
+    console.log('Página completamente cargada');
+});
+
+// Cuando el DOM está listo (más rápido que load)
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM listo');
+});
+
+// Resize de ventana
+window.addEventListener('resize', function() {
+    console.log('Ancho:', window.innerWidth);
+    console.log('Alto:', window.innerHeight);
+});
+
+// Scroll
+window.addEventListener('scroll', function() {
+    console.log('Scroll Y:', window.scrollY);
+});
+
+// Antes de cerrar la página
+window.addEventListener('beforeunload', function(e) {
+    e.preventDefault();
+    e.returnValue = '';
+    return 'Seguro que quieres salir?';
+});
+
+// Cambio de tamaño de imagen
+let img = document.querySelector('img');
+img.addEventListener('load', function() {
+    console.log('Imagen cargada');
+});
+
+// Error al cargar imagen
+img.addEventListener('error', function() {
+    console.log('Error cargando imagen');
+    this.src = 'imagen-por-defecto.jpg';
+});
+                </pre>
+            </div>
+
+            <h2>Ejemplo Completo: Modal</h2>
+            <div class="code-container">
+                <div class="code-title">Modal con eventos</div>
+                <pre>
+// HTML:
+// &lt;button id="abrirModal"&gt;Abrir Modal&lt;/button&gt;
+// &lt;div id="modal" class="modal oculto"&gt;
+//   &lt;div class="modal-contenido"&gt;
+//     &lt;span class="cerrar"&gt;&times;&lt;/span&gt;
+//     &lt;h2&gt;Título del Modal&lt;/h2&gt;
+//     &lt;p&gt;Contenido del modal...&lt;/p&gt;
+//   &lt;/div&gt;
+// &lt;/div&gt;
+
+let btnAbrir = document.querySelector('#abrirModal');
+let modal = document.querySelector('#modal');
+let btnCerrar = document.querySelector('.cerrar');
+
+// Abrir modal
+btnAbrir.addEventListener('click', function() {
+    modal.classList.remove('oculto');
+});
+
+// Cerrar con botón X
+btnCerrar.addEventListener('click', function() {
+    modal.classList.add('oculto');
+});
+
+// Cerrar clickeando fuera del contenido
+modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+        modal.classList.add('oculto');
+    }
+});
+
+// Cerrar con tecla Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && !modal.classList.contains('oculto')) {
+        modal.classList.add('oculto');
+    }
+});
+
+// CSS necesario:
+// .modal { display: none; }
+// .modal.oculto { display: none; }
+// .modal:not(.oculto) { display: flex; }
+                </pre>
+            </div>
+
+            <h2>Ejemplo: Contador</h2>
+            <div class="code-container">
+                <div class="code-title">Contador simple</div>
+                <pre>
+// HTML:
+// &lt;div id="contador"&gt;0&lt;/div&gt;
+// &lt;button id="incrementar"&gt;+&lt;/button&gt;
+// &lt;button id="decrementar"&gt;-&lt;/button&gt;
+// &lt;button id="reset"&gt;Reset&lt;/button&gt;
+
+let contador = document.querySelector('#contador');
+let btnIncr = document.querySelector('#incrementar');
+let btnDecr = document.querySelector('#decrementar');
+let btnReset = document.querySelector('#reset');
+
+let valor = 0;
+
+btnIncr.addEventListener('click', function() {
+    valor++;
+    contador.textContent = valor;
+    actualizarColor();
+});
+
+btnDecr.addEventListener('click', function() {
+    valor--;
+    contador.textContent = valor;
+    actualizarColor();
+});
+
+btnReset.addEventListener('click', function() {
+    valor = 0;
+    contador.textContent = valor;
+    actualizarColor();
+});
+
+function actualizarColor() {
+    if (valor > 0) {
+        contador.style.color = 'green';
+    } else if (valor < 0) {
+        contador.style.color = 'red';
+    } else {
+        contador.style.color = 'black';
+    }
+}
+
+// Atajo con teclado
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowUp') {
+        btnIncr.click();
+    } else if (e.key === 'ArrowDown') {
+        btnDecr.click();
+    } else if (e.key === 'r') {
+        btnReset.click();
+    }
+});
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Resumen:</strong>
+                <ul>
+                    <li>Usa addEventListener para manejar eventos</li>
+                    <li>El objeto event contiene información útil</li>
+                    <li>preventDefault previene el comportamiento por defecto</li>
+                    <li>stopPropagation detiene la propagación del evento</li>
+                    <li>Event delegation es más eficiente para listas</li>
+                    <li>Siempre limpia los event listeners que no necesitas</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="dom.html" class="nav-button prev">Anterior</a>
+            <a href="proyectos.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

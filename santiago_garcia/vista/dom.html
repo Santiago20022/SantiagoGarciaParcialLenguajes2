@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html" class="active">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>DOM en JavaScript</h1>
+            <p class="subtitle">Como manipular elementos HTML</p>
+            <div class="image-container">
+                <img src="../Assets/imagenes/dom-concept.svg" alt="DOM">
+            </div>
+        </header>
+
+        <section class="content-section">
+            <h2>Qué es el DOM</h2>
+            <p>El DOM (Document Object Model) es la representación en forma de árbol de todos los elementos HTML de una página web. JavaScript puede acceder y modificar estos elementos para crear páginas dinámicas e interactivas.</p>
+
+            <div class="info-box">
+                <strong>Conceptos básicos:</strong>
+                <ul>
+                    <li>El DOM representa el documento HTML como un árbol de nodos</li>
+                    <li>Cada elemento HTML es un nodo que puedes manipular</li>
+                    <li>JavaScript puede cambiar contenido, estilos y estructura</li>
+                </ul>
+            </div>
+
+            <h2>Seleccionar Elementos</h2>
+            <p>Antes de manipular un elemento, necesitas seleccionarlo.</p>
+
+            <div class="code-container">
+                <div class="code-title">Métodos de selección</div>
+                <pre>
+// Por ID
+let titulo = document.getElementById('titulo');
+
+// Por clase (devuelve una colección)
+let elementos = document.getElementsByClassName('item');
+
+// Por etiqueta
+let parrafos = document.getElementsByTagName('p');
+
+// Query Selector (más moderno y flexible)
+let primerItem = document.querySelector('.item');
+let todosItems = document.querySelectorAll('.item');
+
+// Ejemplos prácticos
+let header = document.querySelector('header');
+let menu = document.getElementById('menu');
+let botones = document.querySelectorAll('.btn');
+
+// querySelector usa sintaxis CSS
+let enlace = document.querySelector('a[href="#home"]');
+let primero = document.querySelector('li:first-child');
+                </pre>
+            </div>
+
+            <h2>Modificar Contenido</h2>
+            <div class="code-container">
+                <div class="code-title">innerHTML y textContent</div>
+                <pre>
+// textContent - solo texto
+let parrafo = document.querySelector('p');
+parrafo.textContent = 'Nuevo texto';
+
+// innerHTML - puede incluir HTML
+let contenedor = document.querySelector('.contenedor');
+contenedor.innerHTML = '&lt;h2&gt;Título&lt;/h2&gt;&lt;p&gt;Párrafo&lt;/p&gt;';
+
+// Agregar contenido sin sobrescribir
+let lista = document.querySelector('ul');
+lista.innerHTML += '&lt;li&gt;Nuevo item&lt;/li&gt;';
+
+// Obtener contenido
+let texto = parrafo.textContent;
+let html = contenedor.innerHTML;
+
+// innerText vs textContent
+// innerText respeta estilos CSS (display: none)
+// textContent muestra todo el texto
+                </pre>
+            </div>
+
+            <h2>Modificar Estilos</h2>
+            <div class="code-container">
+                <div class="code-title">Cambiar CSS con JavaScript</div>
+                <pre>
+let caja = document.querySelector('.caja');
+
+// Modificar estilos directamente
+caja.style.color = 'red';
+caja.style.backgroundColor = 'blue';
+caja.style.fontSize = '20px';
+caja.style.padding = '10px';
+
+// Propiedades CSS en camelCase
+caja.style.borderRadius = '5px';
+caja.style.marginTop = '20px';
+
+// Múltiples estilos con cssText
+caja.style.cssText = 'color: red; background: blue; padding: 10px;';
+
+// Agregar/remover clases
+caja.classList.add('activo');
+caja.classList.remove('inactivo');
+caja.classList.toggle('visible');
+
+// Verificar si tiene clase
+if (caja.classList.contains('activo')) {
+    console.log('La caja está activa');
+}
+
+// Obtener estilos computados
+let estilos = window.getComputedStyle(caja);
+console.log(estilos.color);
+console.log(estilos.fontSize);
+                </pre>
+            </div>
+
+            <h2>Modificar Atributos</h2>
+            <div class="code-container">
+                <div class="code-title">getAttribute y setAttribute</div>
+                <pre>
+let imagen = document.querySelector('img');
+let enlace = document.querySelector('a');
+
+// Obtener atributo
+let src = imagen.getAttribute('src');
+let href = enlace.getAttribute('href');
+
+// Establecer atributo
+imagen.setAttribute('src', 'nueva-imagen.jpg');
+imagen.setAttribute('alt', 'Descripción de imagen');
+enlace.setAttribute('href', 'https://ejemplo.com');
+
+// Eliminar atributo
+imagen.removeAttribute('title');
+
+// Verificar si existe atributo
+if (enlace.hasAttribute('target')) {
+    console.log('El enlace tiene target');
+}
+
+// Propiedades directas (más común)
+imagen.src = 'otra-imagen.jpg';
+imagen.alt = 'Nueva descripción';
+enlace.href = 'https://google.com';
+enlace.target = '_blank';
+
+// Atributos data-*
+let elemento = document.querySelector('.producto');
+elemento.setAttribute('data-id', '123');
+let id = elemento.getAttribute('data-id');
+
+// Usando dataset (más moderno)
+elemento.dataset.id = '123';
+elemento.dataset.precio = '100';
+console.log(elemento.dataset.id);
+                </pre>
+            </div>
+
+            <h2>Crear y Eliminar Elementos</h2>
+            <div class="code-container">
+                <div class="code-title">Manipular la estructura del DOM</div>
+                <pre>
+// Crear nuevo elemento
+let nuevoDiv = document.createElement('div');
+nuevoDiv.textContent = 'Soy un div nuevo';
+nuevoDiv.className = 'caja';
+
+// Agregar al documento
+let contenedor = document.querySelector('.contenedor');
+contenedor.appendChild(nuevoDiv);
+
+// Insertar antes de otro elemento
+let referencia = document.querySelector('#item1');
+contenedor.insertBefore(nuevoDiv, referencia);
+
+// Métodos modernos de inserción
+let lista = document.querySelector('ul');
+let nuevoItem = document.createElement('li');
+nuevoItem.textContent = 'Nuevo item';
+
+lista.append(nuevoItem);        // Al final
+lista.prepend(nuevoItem);       // Al inicio
+lista.before(nuevoItem);        // Antes del elemento
+lista.after(nuevoItem);         // Después del elemento
+
+// Eliminar elemento
+let elemento = document.querySelector('.eliminar');
+elemento.remove();
+
+// Eliminar hijo
+let padre = document.querySelector('.padre');
+let hijo = document.querySelector('.hijo');
+padre.removeChild(hijo);
+
+// Reemplazar elemento
+let viejo = document.querySelector('.viejo');
+let nuevo = document.createElement('div');
+nuevo.textContent = 'Elemento nuevo';
+viejo.replaceWith(nuevo);
+
+// Clonar elemento
+let original = document.querySelector('.original');
+let clon = original.cloneNode(true);  // true = clonar hijos también
+contenedor.appendChild(clon);
+                </pre>
+            </div>
+
+            <h2>Navegar por el DOM</h2>
+            <div class="code-container">
+                <div class="code-title">Relaciones entre elementos</div>
+                <pre>
+let elemento = document.querySelector('.item');
+
+// Padre
+let padre = elemento.parentElement;
+let padreNodo = elemento.parentNode;
+
+// Hijos
+let hijos = elemento.children;           // Solo elementos
+let todosHijos = elemento.childNodes;    // Incluye texto y comentarios
+let primerHijo = elemento.firstElementChild;
+let ultimoHijo = elemento.lastElementChild;
+
+// Hermanos
+let siguiente = elemento.nextElementSibling;
+let anterior = elemento.previousElementSibling;
+
+// Ejemplo práctico
+let lista = document.querySelector('ul');
+
+// Recorrer todos los hijos
+for (let item of lista.children) {
+    console.log(item.textContent);
+}
+
+// Acceder al padre desde un hijo
+let item = document.querySelector('li');
+let listaPadre = item.parentElement;
+console.log(listaPadre.tagName);  // "UL"
+
+// Navegar entre hermanos
+let primerItem = lista.firstElementChild;
+let segundoItem = primerItem.nextElementSibling;
+let tercerItem = segundoItem.nextElementSibling;
+                </pre>
+            </div>
+
+            <h2>Ejemplo Práctico</h2>
+            <div class="code-container">
+                <div class="code-title">Lista de tareas dinámica</div>
+                <pre>
+// HTML inicial:
+// &lt;div id="app"&gt;
+//   &lt;h2&gt;Lista de Tareas&lt;/h2&gt;
+//   &lt;input type="text" id="nuevaTarea" placeholder="Nueva tarea"&gt;
+//   &lt;button id="agregar"&gt;Agregar&lt;/button&gt;
+//   &lt;ul id="listaTareas"&gt;&lt;/ul&gt;
+// &lt;/div&gt;
+
+// JavaScript
+let input = document.getElementById('nuevaTarea');
+let botonAgregar = document.getElementById('agregar');
+let lista = document.getElementById('listaTareas');
+
+function agregarTarea() {
+    let textoTarea = input.value.trim();
+    
+    if (textoTarea === '') {
+        alert('Escribe una tarea');
+        return;
+    }
+    
+    // Crear elementos
+    let li = document.createElement('li');
+    let span = document.createElement('span');
+    let botonEliminar = document.createElement('button');
+    
+    // Configurar elementos
+    span.textContent = textoTarea;
+    botonEliminar.textContent = 'Eliminar';
+    botonEliminar.className = 'btn-eliminar';
+    
+    // Evento para eliminar
+    botonEliminar.onclick = function() {
+        li.remove();
+    };
+    
+    // Evento para marcar como completada
+    span.onclick = function() {
+        span.classList.toggle('completada');
+    };
+    
+    // Agregar al DOM
+    li.appendChild(span);
+    li.appendChild(botonEliminar);
+    lista.appendChild(li);
+    
+    // Limpiar input
+    input.value = '';
+    input.focus();
+}
+
+// Evento del botón
+botonAgregar.addEventListener('click', agregarTarea);
+
+// Enter para agregar
+input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        agregarTarea();
+    }
+});
+                </pre>
+            </div>
+
+            <h2>Propiedades del Documento</h2>
+            <div class="code-container">
+                <div class="code-title">Información del documento</div>
+                <pre>
+// Título de la página
+console.log(document.title);
+document.title = 'Nuevo título';
+
+// URL
+console.log(document.URL);
+console.log(document.domain);
+
+// Elementos especiales
+let html = document.documentElement;  // &lt;html&gt;
+let head = document.head;              // &lt;head&gt;
+let body = document.body;              // &lt;body&gt;
+
+// Todos los enlaces
+let enlaces = document.links;
+let imagenes = document.images;
+let formularios = document.forms;
+
+// Información de la página
+console.log(document.lastModified);
+console.log(document.readyState);
+
+// Dimensiones
+console.log(document.documentElement.scrollHeight);
+console.log(document.documentElement.scrollTop);
+console.log(window.innerHeight);
+console.log(window.innerWidth);
+                </pre>
+            </div>
+
+            <h2>Ejemplo Completo: Filtrar Lista</h2>
+            <div class="code-container">
+                <div class="code-title">Buscador en lista</div>
+                <pre>
+// HTML:
+// &lt;input type="text" id="buscar" placeholder="Buscar..."&gt;
+// &lt;ul id="lista"&gt;
+//   &lt;li&gt;JavaScript&lt;/li&gt;
+//   &lt;li&gt;Python&lt;/li&gt;
+//   &lt;li&gt;Java&lt;/li&gt;
+//   &lt;li&gt;C++&lt;/li&gt;
+// &lt;/ul&gt;
+
+let inputBuscar = document.getElementById('buscar');
+let lista = document.getElementById('lista');
+let items = lista.getElementsByTagName('li');
+
+inputBuscar.addEventListener('input', function() {
+    let termino = this.value.toLowerCase();
+    
+    for (let item of items) {
+        let texto = item.textContent.toLowerCase();
+        
+        if (texto.includes(termino)) {
+            item.style.display = '';
+        } else {
+            item.style.display = 'none';
+        }
+    }
+});
+
+// Versión mejorada con contador
+function filtrarLista() {
+    let termino = inputBuscar.value.toLowerCase();
+    let contador = 0;
+    
+    for (let item of items) {
+        let texto = item.textContent.toLowerCase();
+        
+        if (texto.includes(termino)) {
+            item.style.display = '';
+            contador++;
+        } else {
+            item.style.display = 'none';
+        }
+    }
+    
+    console.log('Resultados encontrados: ' + contador);
+}
+
+inputBuscar.addEventListener('input', filtrarLista);
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Resumen:</strong>
+                <ul>
+                    <li>Usa querySelector para seleccionar elementos</li>
+                    <li>Modifica contenido con textContent o innerHTML</li>
+                    <li>Cambia estilos con style o classList</li>
+                    <li>Crea elementos con createElement</li>
+                    <li>Agrega elementos con appendChild o append</li>
+                    <li>Elimina elementos con remove</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="objetos.html" class="nav-button prev">Anterior</a>
+            <a href="eventos.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objetos en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html" class="active">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Objetos en JavaScript</h1>
+            <p class="subtitle">Como usar objetos y sus propiedades</p>
+            <div class="image-container">
+                <img src="../Assets/imagenes/objects-concept.svg" alt="Objects">
+            </div>
+        </header>
+
+        <section class="content-section">
+            <h2>¿Qué es un Objeto?</h2>
+            <p>Un objeto es una colección de propiedades donde cada propiedad es una asociación entre una clave (nombre) y un valor. Los objetos permiten agrupar datos relacionados y funcionalidad.</p>
+
+            <div class="info-box">
+                <strong>Características de los Objetos:</strong>
+                <ul>
+                    <li>Almacenan pares clave-valor</li>
+                    <li>Las propiedades pueden ser de cualquier tipo</li>
+                    <li>Pueden contener métodos (funciones)</li>
+                    <li>Son mutables (se pueden modificar)</li>
+                    <li>Se pasan por referencia</li>
+                </ul>
+            </div>
+
+            <h2>Crear Objetos</h2>
+            <div class="code-container">
+                <div class="code-title">Formas de crear objetos</div>
+                <pre>
+// Notación literal (más común)
+let persona = {
+    nombre: "Santiago",
+    apellido: "García",
+    edad: 20,
+    esEstudiante: true
+};
+
+console.log(persona);
+
+// Objeto vacío
+let objetoVacio = {};
+
+// Con el constructor Object
+let persona2 = new Object();
+persona2.nombre = "Ana";
+persona2.edad = 25;
+
+// Propiedades con nombres compuestos (usar comillas)
+let auto = {
+    marca: "Toyota",
+    "año de fabricación": 2024,
+    "es nuevo": true
+};
+
+// Propiedades calculadas
+let propiedad = "color";
+let coche = {
+    marca: "Ford",
+    [propiedad]: "Rojo",  // Propiedad dinámica
+    ["modelo_" + 2024]: "Mustang"
+};
+console.log(coche);  // { marca: "Ford", color: "Rojo", modelo_2024: "Mustang" }
+                </pre>
+            </div>
+
+            <h2>Acceder a Propiedades</h2>
+            <div class="code-container">
+                <div class="code-title">Notación de punto y corchetes</div>
+                <pre>
+let estudiante = {
+    nombre: "Santiago",
+    edad: 20,
+    carrera: "Ingeniería",
+    promedio: 4.5
+};
+
+// Notación de punto (más común)
+console.log(estudiante.nombre);    // "Santiago"
+console.log(estudiante.edad);      // 20
+
+// Notación de corchetes
+console.log(estudiante["carrera"]);  // "Ingeniería"
+console.log(estudiante["promedio"]); // 4.5
+
+// Notación de corchetes con variables
+let propiedad = "nombre";
+console.log(estudiante[propiedad]);  // "Santiago"
+
+// Acceder a propiedades con espacios
+let auto = {
+    marca: "Toyota",
+    "año fabricación": 2024
+};
+
+// console.log(auto.año fabricación);  // Error de sintaxis
+console.log(auto["año fabricación"]);   // 2024
+
+// Propiedad no existente retorna undefined
+console.log(estudiante.direccion);  // undefined
+
+// Optional chaining (?.)
+let usuario = {
+    nombre: "Ana",
+    direccion: {
+        ciudad: "Bogotá",
+        calle: "Calle 123"
+    }
+};
+
+console.log(usuario.direccion?.ciudad);  // "Bogotá"
+console.log(usuario.telefono?.numero);   // undefined (no da error)
+                </pre>
+            </div>
+
+            <h2>Modificar y Agregar Propiedades</h2>
+            <div class="code-container">
+                <div class="code-title">Manipular propiedades</div>
+                <pre>
+let persona = {
+    nombre: "Santiago",
+    edad: 20
+};
+
+// Modificar propiedad existente
+persona.edad = 21;
+console.log(persona.edad);  // 21
+
+// Agregar nueva propiedad
+persona.ciudad = "Bogotá";
+persona.email = "santiago@email.com";
+console.log(persona);
+
+// Eliminar propiedad
+delete persona.email;
+console.log(persona);
+
+// Verificar si existe una propiedad
+console.log("nombre" in persona);      // true
+console.log("telefono" in persona);    // false
+
+// hasOwnProperty
+console.log(persona.hasOwnProperty("edad"));     // true
+console.log(persona.hasOwnProperty("toString")); // false
+
+// Object.keys() - obtener todas las claves
+let claves = Object.keys(persona);
+console.log(claves);  // ["nombre", "edad", "ciudad"]
+
+// Object.values() - obtener todos los valores
+let valores = Object.values(persona);
+console.log(valores);  // ["Santiago", 21, "Bogotá"]
+
+// Object.entries() - obtener pares [clave, valor]
+let entradas = Object.entries(persona);
+console.log(entradas);
+// [["nombre", "Santiago"], ["edad", 21], ["ciudad", "Bogotá"]]
+                </pre>
+            </div>
+
+            <h2>Métodos en Objetos</h2>
+            <p>Los objetos pueden contener funciones, que se llaman métodos.</p>
+
+            <div class="code-container">
+                <div class="code-title">Métodos de objetos</div>
+                <pre>
+let persona = {
+    nombre: "Santiago",
+    apellido: "García",
+    edad: 20,
+    
+    // Método tradicional
+    saludar: function() {
+        console.log("¡Hola! Soy " + this.nombre);
+    },
+    
+    // Sintaxis corta (ES6)
+    despedirse() {
+        console.log("Adiós, soy " + this.nombre);
+    },
+    
+    // Método que retorna valor
+    nombreCompleto() {
+        return this.nombre + " " + this.apellido;
+    },
+    
+    // Método con parámetros
+    cumplirAnos() {
+        this.edad++;
+        console.log("Ahora tengo " + this.edad + " años");
+    }
+};
+
+// Llamar métodos
+persona.saludar();           // ¡Hola! Soy Santiago
+persona.despedirse();        // Adiós, soy Santiago
+console.log(persona.nombreCompleto());  // Santiago García
+persona.cumplirAnos();       // Ahora tengo 21 años
+
+// La palabra clave 'this' se refiere al objeto actual
+let estudiante = {
+    nombre: "Ana",
+    notas: [4.5, 4.8, 4.2],
+    
+    calcularPromedio() {
+        let suma = this.notas.reduce((a, b) => a + b, 0);
+        return suma / this.notas.length;
+    },
+    
+    mostrarInfo() {
+        console.log(`Estudiante: ${this.nombre}`);
+        console.log(`Promedio: ${this.calcularPromedio().toFixed(2)}`);
+    }
+};
+
+estudiante.mostrarInfo();
+                </pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Cuidado con arrow functions:</strong> Las arrow functions no tienen su propio <code>this</code>, por lo que no son adecuadas para métodos de objetos que necesiten acceder a <code>this</code>.
+            </div>
+
+            <h2>Objetos Anidados</h2>
+            <div class="code-container">
+                <div class="code-title">Objetos dentro de objetos</div>
+                <pre>
+let empresa = {
+    nombre: "TechCorp",
+    fundacion: 2020,
+    direccion: {
+        calle: "Calle Principal 123",
+        ciudad: "Bogotá",
+        pais: "Colombia",
+        codigoPostal: "110111"
+    },
+    empleados: [
+        {
+            id: 1,
+            nombre: "Santiago García",
+            puesto: "Desarrollador",
+            salario: 5000
+        },
+        {
+            id: 2,
+            nombre: "Ana Martínez",
+            puesto: "Diseñadora",
+            salario: 4500
+        }
+    ],
+    
+    obtenerEmpleado(id) {
+        return this.empleados.find(emp => emp.id === id);
+    },
+    
+    agregarEmpleado(empleado) {
+        this.empleados.push(empleado);
+    }
+};
+
+// Acceder a propiedades anidadas
+console.log(empresa.nombre);                    // "TechCorp"
+console.log(empresa.direccion.ciudad);          // "Bogotá"
+console.log(empresa.empleados[0].nombre);       // "Santiago García"
+
+// Usar métodos
+let empleado = empresa.obtenerEmpleado(1);
+console.log(empleado.puesto);  // "Desarrollador"
+
+// Agregar nuevo empleado
+empresa.agregarEmpleado({
+    id: 3,
+    nombre: "Luis Rodríguez",
+    puesto: "Gerente",
+    salario: 6000
+});
+
+console.log(empresa.empleados.length);  // 3
+                </pre>
+            </div>
+
+            <h2>Copiar Objetos</h2>
+            <div class="code-container">
+                <div class="code-title">Copia superficial y profunda</div>
+                <pre>
+// Asignacion directa NO copia el objeto
+let original = { nombre: "Santiago", edad: 20 };
+let referencia = original;
+
+referencia.edad = 25;
+console.log(original.edad);  // 25 (ambos apuntan al mismo objeto)
+
+// Copia superficial con Object.assign()
+let persona1 = { nombre: "Ana", edad: 22 };
+let copia1 = Object.assign({}, persona1);
+
+copia1.edad = 30;
+console.log(persona1.edad);  // 22 (original sin cambios)
+console.log(copia1.edad);    // 30
+
+// Copia superficial con spread operator
+let persona2 = { nombre: "Luis", edad: 25 };
+let copia2 = { ...persona2 };
+
+copia2.edad = 35;
+console.log(persona2.edad);  // 25
+console.log(copia2.edad);    // 35
+
+// Problema con objetos anidados (copia superficial)
+let usuario = {
+    nombre: "Santiago",
+    direccion: {
+        ciudad: "Bogotá"
+    }
+};
+
+let copiaUsuario = { ...usuario };
+copiaUsuario.direccion.ciudad = "Medellín";
+console.log(usuario.direccion.ciudad);  // "Medellín" (también cambió)
+
+// Copia profunda con JSON (limitaciones: no copia funciones)
+let usuarioProfundo = {
+    nombre: "Ana",
+    direccion: {
+        ciudad: "Cali"
+    }
+};
+
+let copiaProfunda = JSON.parse(JSON.stringify(usuarioProfundo));
+copiaProfunda.direccion.ciudad = "Cartagena";
+console.log(usuarioProfundo.direccion.ciudad);  // "Cali"
+console.log(copiaProfunda.direccion.ciudad);    // "Cartagena"
+                </pre>
+            </div>
+
+            <h2>Destructuring de Objetos</h2>
+            <div class="code-container">
+                <div class="code-title">Desestructuración</div>
+                <pre>
+let persona = {
+    nombre: "Santiago",
+    apellido: "García",
+    edad: 20,
+    ciudad: "Bogotá"
+};
+
+// Extraer propiedades a variables
+let { nombre, edad } = persona;
+console.log(nombre);  // "Santiago"
+console.log(edad);    // 20
+
+// Renombrar variables
+let { nombre: nombreCompleto, edad: años } = persona;
+console.log(nombreCompleto);  // "Santiago"
+console.log(años);            // 20
+
+// Valores por defecto
+let { nombre: n, pais = "Colombia" } = persona;
+console.log(n);      // "Santiago"
+console.log(pais);   // "Colombia"
+
+// Destructuring anidado
+let estudiante = {
+    nombre: "Ana",
+    direccion: {
+        ciudad: "Medellín",
+        calle: "Calle 50"
+    }
+};
+
+let { nombre: nom, direccion: { ciudad } } = estudiante;
+console.log(nom);     // "Ana"
+console.log(ciudad);  // "Medellín"
+
+// En parámetros de funciones
+function saludar({ nombre, edad }) {
+    console.log(`Hola ${nombre}, tienes ${edad} años`);
+}
+
+saludar(persona);  // Hola Santiago, tienes 20 años
+
+// Rest en destructuring
+let datos = {
+    id: 1,
+    nombre: "Producto",
+    precio: 100,
+    stock: 50
+};
+
+let { id, ...resto } = datos;
+console.log(id);     // 1
+console.log(resto);  // { nombre: "Producto", precio: 100, stock: 50 }
+                </pre>
+            </div>
+
+            <h2>Métodos Útiles de Object</h2>
+            <div class="code-container">
+                <div class="code-title">Métodos estáticos</div>
+                <pre>
+let persona = {
+    nombre: "Santiago",
+    edad: 20,
+    ciudad: "Bogotá"
+};
+
+// Object.keys() - array de claves
+console.log(Object.keys(persona));
+// ["nombre", "edad", "ciudad"]
+
+// Object.values() - array de valores
+console.log(Object.values(persona));
+// ["Santiago", 20, "Bogotá"]
+
+// Object.entries() - array de pares [clave, valor]
+console.log(Object.entries(persona));
+// [["nombre", "Santiago"], ["edad", 20], ["ciudad", "Bogotá"]]
+
+// Iterar sobre propiedades
+for (let [clave, valor] of Object.entries(persona)) {
+    console.log(`${clave}: ${valor}`);
+}
+
+// Object.assign() - combinar objetos
+let datos1 = { nombre: "Ana", edad: 25 };
+let datos2 = { ciudad: "Cali", profesion: "Ingeniera" };
+let combinado = Object.assign({}, datos1, datos2);
+console.log(combinado);
+
+// Object.freeze() - hacer objeto inmutable
+let config = { tema: "oscuro", idioma: "es" };
+Object.freeze(config);
+config.tema = "claro";  // No tiene efecto
+console.log(config.tema);  // "oscuro"
+
+// Object.seal() - prevenir agregar/eliminar propiedades
+let usuario = { nombre: "Luis" };
+Object.seal(usuario);
+usuario.nombre = "Luis M.";  // Se puede modificar
+usuario.edad = 30;           // No se puede agregar
+delete usuario.nombre;       // No se puede eliminar
+console.log(usuario);        // { nombre: "Luis M." }
+
+// Object.fromEntries() - crear objeto desde array de pares
+let pares = [["nombre", "Ana"], ["edad", 25]];
+let objeto = Object.fromEntries(pares);
+console.log(objeto);  // { nombre: "Ana", edad: 25 }
+                </pre>
+            </div>
+
+            <h2>JSON - JavaScript Object Notation</h2>
+            <p>JSON es un formato de texto para intercambiar datos entre aplicaciones.</p>
+
+            <div class="code-container">
+                <div class="code-title">Trabajar con JSON</div>
+                <pre>
+// Objeto JavaScript
+let persona = {
+    nombre: "Santiago",
+    edad: 20,
+    esEstudiante: true,
+    notas: [4.5, 4.8, 4.2]
+};
+
+// Convertir objeto a JSON (string)
+let jsonString = JSON.stringify(persona);
+console.log(jsonString);
+// {"nombre":"Santiago","edad":20,"esEstudiante":true,"notas":[4.5,4.8,4.2]}
+
+// JSON formateado (con indentación)
+let jsonFormateado = JSON.stringify(persona, null, 2);
+console.log(jsonFormateado);
+/*
+{
+  "nombre": "Santiago",
+  "edad": 20,
+  "esEstudiante": true,
+  "notas": [4.5, 4.8, 4.2]
+}
+*/
+
+// Convertir JSON a objeto JavaScript
+let jsonRecibido = '{"nombre":"Ana","edad":25,"ciudad":"Bogotá"}';
+let objetoJS = JSON.parse(jsonRecibido);
+console.log(objetoJS.nombre);  // "Ana"
+console.log(objetoJS.edad);    // 25
+
+// Filtrar propiedades al convertir a JSON
+let usuario = {
+    nombre: "Luis",
+    password: "secreto123",
+    email: "luis@email.com"
+};
+
+let jsonSeguro = JSON.stringify(usuario, ["nombre", "email"]);
+console.log(jsonSeguro);  // {"nombre":"Luis","email":"luis@email.com"}
+
+// Manejo de errores
+try {
+    let jsonInvalido = '{"nombre": "Ana", edad: 25}';  // Falta comillas
+    let obj = JSON.parse(jsonInvalido);
+} catch (error) {
+    console.log("Error al parsear JSON:", error.message);
+}
+                </pre>
+            </div>
+
+            <h2>Ejemplo Práctico Completo</h2>
+            <div class="code-container">
+                <div class="code-title">Sistema de Biblioteca</div>
+                <pre>
+// Sistema de gestión de biblioteca
+
+let biblioteca = {
+    nombre: "Biblioteca Central",
+    ubicacion: "Bogotá",
+    libros: [
+        {
+            id: 1,
+            titulo: "JavaScript: The Good Parts",
+            autor: "Douglas Crockford",
+            año: 2008,
+            disponible: true,
+            prestamos: 15
+        },
+        {
+            id: 2,
+            titulo: "Clean Code",
+            autor: "Robert C. Martin",
+            año: 2008,
+            disponible: false,
+            prestamos: 23
+        },
+        {
+            id: 3,
+            titulo: "Python Crash Course",
+            autor: "Eric Matthes",
+            año: 2019,
+            disponible: true,
+            prestamos: 8
+        }
+    ],
+    
+    // Buscar libro por ID
+    buscarLibro(id) {
+        return this.libros.find(libro => libro.id === id);
+    },
+    
+    // Buscar libros por autor
+    buscarPorAutor(autor) {
+        return this.libros.filter(libro => 
+            libro.autor.toLowerCase().includes(autor.toLowerCase())
+        );
+    },
+    
+    // Libros disponibles
+    librosDisponibles() {
+        return this.libros.filter(libro => libro.disponible);
+    },
+    
+    // Prestar libro
+    prestarLibro(id) {
+        let libro = this.buscarLibro(id);
+        
+        if (!libro) {
+            return { exito: false, mensaje: "Libro no encontrado" };
+        }
+        
+        if (!libro.disponible) {
+            return { exito: false, mensaje: "Libro no disponible" };
+        }
+        
+        libro.disponible = false;
+        libro.prestamos++;
+        return { 
+            exito: true, 
+            mensaje: `Libro "${libro.titulo}" prestado exitosamente` 
+        };
+    },
+    
+    // Devolver libro
+    devolverLibro(id) {
+        let libro = this.buscarLibro(id);
+        
+        if (!libro) {
+            return { exito: false, mensaje: "Libro no encontrado" };
+        }
+        
+        if (libro.disponible) {
+            return { exito: false, mensaje: "El libro ya está disponible" };
+        }
+        
+        libro.disponible = true;
+        return { 
+            exito: true, 
+            mensaje: `Libro "${libro.titulo}" devuelto exitosamente` 
+        };
+    },
+    
+    // Agregar libro
+    agregarLibro(libro) {
+        let nuevoLibro = {
+            id: this.libros.length + 1,
+            ...libro,
+            disponible: true,
+            prestamos: 0
+        };
+        this.libros.push(nuevoLibro);
+        return nuevoLibro;
+    },
+    
+    // Estadísticas
+    obtenerEstadisticas() {
+        let total = this.libros.length;
+        let disponibles = this.librosDisponibles().length;
+        let prestados = total - disponibles;
+        let totalPrestamos = this.libros.reduce((sum, l) => sum + l.prestamos, 0);
+        let masPrestado = this.libros.reduce((max, l) => 
+            l.prestamos > max.prestamos ? l : max
+        );
+        
+        return {
+            total,
+            disponibles,
+            prestados,
+            totalPrestamos,
+            libroMasPrestado: masPrestado.titulo
+        };
+    },
+    
+    // Generar reporte
+    generarReporte() {
+        console.log("=".repeat(50));
+        console.log(`BIBLIOTECA: ${this.nombre}`);
+        console.log(`Ubicación: ${this.ubicacion}`);
+        console.log("=".repeat(50));
+        
+        console.log("\nCATALOGO DE LIBROS:");
+        this.libros.forEach(libro => {
+            let estado = libro.disponible ? "Disponible" : "Prestado";
+            console.log(`\n${libro.id}. ${libro.titulo}`);
+            console.log(`   Autor: ${libro.autor}`);
+            console.log(`   Año: ${libro.año}`);
+            console.log(`   Estado: ${estado}`);
+            console.log(`   Préstamos: ${libro.prestamos}`);
+        });
+        
+        let stats = this.obtenerEstadisticas();
+        console.log("\n" + "=".repeat(50));
+        console.log("ESTADISTICAS:");
+        console.log(`Total de libros: ${stats.total}`);
+        console.log(`Disponibles: ${stats.disponibles}`);
+        console.log(`Prestados: ${stats.prestados}`);
+        console.log(`Total de préstamos: ${stats.totalPrestamos}`);
+        console.log(`Más prestado: ${stats.libroMasPrestado}`);
+        console.log("=".repeat(50));
+    }
+};
+
+// Usar el sistema
+console.log("=== SISTEMA DE BIBLIOTECA ===\n");
+
+// Mostrar reporte inicial
+biblioteca.generarReporte();
+
+// Realizar operaciones
+console.log("\n\n=== OPERACIONES ===");
+
+// Prestar libro
+let resultado1 = biblioteca.prestarLibro(1);
+console.log(resultado1.mensaje);
+
+// Intentar prestar libro no disponible
+let resultado2 = biblioteca.prestarLibro(2);
+console.log(resultado2.mensaje);
+
+// Devolver libro
+let resultado3 = biblioteca.devolverLibro(2);
+console.log(resultado3.mensaje);
+
+// Agregar nuevo libro
+biblioteca.agregarLibro({
+    titulo: "Eloquent JavaScript",
+    autor: "Marijn Haverbeke",
+    año: 2018
+});
+console.log("Nuevo libro agregado");
+
+// Buscar por autor
+console.log("\nLibros de Martin:");
+let librosMartinez = biblioteca.buscarPorAutor("Martin");
+librosMartinez.forEach(l => console.log(`   - ${l.titulo}`));
+
+// Libros disponibles
+console.log("\nLibros disponibles:");
+let disponibles = biblioteca.librosDisponibles();
+disponibles.forEach(l => console.log(`   - ${l.titulo}`));
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Mejores Prácticas:</strong>
+                <ul>
+                    <li>Usa notación literal para crear objetos simples</li>
+                    <li>Agrupa datos relacionados en objetos</li>
+                    <li>Usa métodos para encapsular lógica relacionada con el objeto</li>
+                    <li>Prefiere <code>const</code> para objetos que no serán reasignados</li>
+                    <li>Usa destructuring para extraer propiedades de forma clara</li>
+                    <li>Ten cuidado con la copia de objetos (superficial vs profunda)</li>
+                    <li>Usa JSON para serializar datos</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="arrays.html" class="nav-button prev">Anterior</a>
+            <a href="dom.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

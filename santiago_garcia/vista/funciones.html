@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html" class="active">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Funciones en JavaScript</h1>
+            <p class="subtitle">Como crear y usar funciones</p>
+            <div class="image-container">
+                <img src="../Assets/imagenes/functions-concept.svg" alt="Functions">
+            </div>
+        </header>
+
+        <section class="content-section">
+            <h2>¿Qué son las Funciones?</h2>
+            <p>Las funciones son bloques de código reutilizables que realizan una tarea específica. Son fundamentales para organizar y estructurar programas grandes y complejos.</p>
+
+            <div class="info-box">
+                <strong>Beneficios de las funciones:</strong>
+                <ul>
+                    <li>Reutilización de código (DRY: Don't Repeat Yourself)</li>
+                    <li>Organización y modularidad</li>
+                    <li>Facilita el mantenimiento y debugging</li>
+                    <li>Mejora la legibilidad del código</li>
+                </ul>
+            </div>
+
+            <h2>Declaración de Funciones</h2>
+            <p>La forma tradicional de crear funciones usando la palabra clave <code>function</code>.</p>
+
+            <div class="code-container">
+                <div class="code-title">Sintaxis básica</div>
+                <pre>
+// Declaración de función
+function saludar() {
+    console.log("¡Hola, mundo!");
+}
+
+// Llamar (invocar) la función
+saludar();  // Imprime: ¡Hola, mundo!
+
+// Función sin parámetros
+function mostrarFecha() {
+    let fecha = new Date();
+    console.log("Hoy es: " + fecha.toLocaleDateString());
+}
+
+mostrarFecha();
+
+// Puedes llamar una función múltiples veces
+saludar();
+saludar();
+saludar();
+                </pre>
+            </div>
+
+            <h2>Funciones con Parámetros</h2>
+            <p>Los parámetros permiten que las funciones reciban datos de entrada para trabajar con ellos.</p>
+
+            <div class="code-container">
+                <div class="code-title">Parámetros y argumentos</div>
+                <pre>
+// Función con un parámetro
+function saludarPersona(nombre) {
+    console.log("¡Hola, " + nombre + "!");
+}
+
+saludarPersona("Santiago");  // ¡Hola, Santiago!
+saludarPersona("María");     // ¡Hola, María!
+
+// Función con múltiples parámetros
+function sumar(a, b) {
+    let resultado = a + b;
+    console.log(a + " + " + b + " = " + resultado);
+}
+
+sumar(5, 3);   // 5 + 3 = 8
+sumar(10, 20); // 10 + 20 = 30
+
+// Parámetros por defecto
+function saludarConHora(nombre, hora = "día") {
+    console.log(`¡Buenos ${hora}, ${nombre}!`);
+}
+
+saludarConHora("Ana", "días");     // ¡Buenos días, Ana!
+saludarConHora("Carlos", "tardes"); // ¡Buenos tardes, Carlos!
+saludarConHora("Luis");            // ¡Buenos día, Luis!
+
+// Múltiples parámetros con valores por defecto
+function crearPerfil(nombre, edad = 18, ciudad = "Bogotá") {
+    console.log(`Nombre: ${nombre}`);
+    console.log(`Edad: ${edad}`);
+    console.log(`Ciudad: ${ciudad}`);
+}
+
+crearPerfil("Santiago", 20, "Medellín");
+crearPerfil("Ana");
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Términos importantes:</strong>
+                <ul>
+                    <li><strong>Parámetros:</strong> Variables en la definición de la función</li>
+                    <li><strong>Argumentos:</strong> Valores reales que pasas al llamar la función</li>
+                </ul>
+            </div>
+
+            <h2>return - Devolver Valores</h2>
+            <p>Las funciones pueden devolver valores usando la palabra clave <code>return</code>.</p>
+
+            <div class="code-container">
+                <div class="code-title">Funciones que retornan valores</div>
+                <pre>
+// Función que retorna un valor
+function sumar(a, b) {
+    return a + b;
+}
+
+let resultado = sumar(5, 3);
+console.log("El resultado es: " + resultado);  // 8
+
+// Usar el valor retornado directamente
+console.log("10 + 20 = " + sumar(10, 20));
+
+// Return detiene la ejecución
+function verificarEdad(edad) {
+    if (edad < 0) {
+        return "Edad inválida";
+    }
+    
+    if (edad < 18) {
+        return "Menor de edad";
+    }
+    
+    return "Mayor de edad";
+    
+    console.log("Esto nunca se ejecuta");  // Código inalcanzable
+}
+
+console.log(verificarEdad(15));  // "Menor de edad"
+console.log(verificarEdad(25));  // "Mayor de edad"
+
+// Retornar objetos
+function crearPersona(nombre, edad) {
+    return {
+        nombre: nombre,
+        edad: edad,
+        saludar: function() {
+            return "Hola, soy " + this.nombre;
+        }
+    };
+}
+
+let persona = crearPersona("Santiago", 20);
+console.log(persona.nombre);      // "Santiago"
+console.log(persona.saludar());   // "Hola, soy Santiago"
+
+// Función sin return devuelve undefined
+function sinRetorno() {
+    let x = 5 + 3;
+}
+
+console.log(sinRetorno());  // undefined
+                </pre>
+            </div>
+
+            <h2>Expresiones de Función</h2>
+            <p>Las funciones también se pueden asignar a variables.</p>
+
+            <div class="code-container">
+                <div class="code-title">Function Expressions</div>
+                <pre>
+// Expresión de función
+const saludar = function(nombre) {
+    return "¡Hola, " + nombre + "!";
+};
+
+console.log(saludar("Santiago"));
+
+// Diferencia con declaración de función
+// Declaración: puede llamarse antes de ser definida (hoisting)
+despedirse("Ana");  // Funciona
+
+function despedirse(nombre) {
+    console.log("Adiós, " + nombre);
+}
+
+// Expresión: NO puede llamarse antes de ser definida
+// despedirseExpr("Ana");  // Error!
+
+const despedirseExpr = function(nombre) {
+    console.log("Adiós, " + nombre);
+};
+
+despedirseExpr("Ana");  // Ahora sí funciona
+
+// Expresiones de función como callbacks
+let numeros = [1, 2, 3, 4, 5];
+
+let dobles = numeros.map(function(numero) {
+    return numero * 2;
+});
+
+console.log(dobles);  // [2, 4, 6, 8, 10]
+                </pre>
+            </div>
+
+            <h2>Arrow Functions (Funciones Flecha)</h2>
+            <p>Una sintaxis más corta introducida en ES6 para escribir funciones.</p>
+
+            <div class="code-container">
+                <div class="code-title">Arrow Functions</div>
+                <pre>
+// Sintaxis tradicional
+const sumar1 = function(a, b) {
+    return a + b;
+};
+
+// Arrow function equivalente
+const sumar2 = (a, b) => {
+    return a + b;
+};
+
+// Arrow function simplificada (return implícito)
+const sumar3 = (a, b) => a + b;
+
+console.log(sumar3(5, 3));  // 8
+
+// Un solo parámetro: puedes omitir paréntesis
+const cuadrado = x => x * x;
+console.log(cuadrado(5));  // 25
+
+// Sin parámetros: paréntesis obligatorios
+const saludar = () => "¡Hola!";
+console.log(saludar());
+
+// Retornar objeto: usa paréntesis
+const crearPersona = (nombre, edad) => ({ nombre, edad });
+console.log(crearPersona("Ana", 25));
+
+// Arrow functions en arrays
+let numeros = [1, 2, 3, 4, 5];
+
+// map
+let dobles = numeros.map(n => n * 2);
+console.log("Dobles:", dobles);
+
+// filter
+let pares = numeros.filter(n => n % 2 === 0);
+console.log("Pares:", pares);
+
+// reduce
+let suma = numeros.reduce((total, n) => total + n, 0);
+console.log("Suma:", suma);
+
+// Ejemplo completo
+let estudiantes = [
+    { nombre: "Ana", nota: 4.5 },
+    { nombre: "Luis", nota: 3.2 },
+    { nombre: "María", nota: 4.8 }
+];
+
+let aprobados = estudiantes
+    .filter(est => est.nota >= 3.0)
+    .map(est => est.nombre);
+
+console.log("Aprobados:", aprobados);
+                </pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Diferencias importantes:</strong>
+                <ul>
+                    <li>Arrow functions no tienen su propio <code>this</code></li>
+                    <li>No se pueden usar como constructores</li>
+                    <li>No tienen <code>arguments</code> object</li>
+                </ul>
+            </div>
+
+            <h2>Scope (Ámbito) de las Funciones</h2>
+            <p>El scope determina dónde están disponibles las variables.</p>
+
+            <div class="code-container">
+                <div class="code-title">Ámbito local y global</div>
+                <pre>
+// Variable global
+let mensajeGlobal = "Soy global";
+
+function mostrarMensajes() {
+    // Variable local
+    let mensajeLocal = "Soy local";
+    
+    console.log(mensajeGlobal);  // Puede acceder
+    console.log(mensajeLocal);    // Puede acceder
+}
+
+mostrarMensajes();
+console.log(mensajeGlobal);   // Puede acceder
+// console.log(mensajeLocal); // Error: no está definida aquí
+
+// Parámetros son locales a la función
+function calcular(numero) {
+    let resultado = numero * 2;
+    return resultado;
+}
+
+console.log(calcular(5));
+// console.log(numero);    // Error
+// console.log(resultado); // Error
+
+// Shadowing (sombreado)
+let x = "global";
+
+function prueba() {
+    let x = "local";
+    console.log(x);  // "local"
+}
+
+prueba();
+console.log(x);  // "global"
+
+// Closures (clausuras)
+function crearContador() {
+    let contador = 0;  // Variable privada
+    
+    return function() {
+        contador++;
+        return contador;
+    };
+}
+
+let contar = crearContador();
+console.log(contar());  // 1
+console.log(contar());  // 2
+console.log(contar());  // 3
+
+let contar2 = crearContador();
+console.log(contar2()); // 1 (nuevo contador)
+                </pre>
+            </div>
+
+            <h2>Funciones como Parámetros (Callbacks)</h2>
+            <p>En JavaScript, las funciones son "ciudadanos de primera clase", pueden pasarse como argumentos.</p>
+
+            <div class="code-container">
+                <div class="code-title">Funciones Callback</div>
+                <pre>
+// Función que recibe otra función como parámetro
+function ejecutarOperacion(a, b, operacion) {
+    return operacion(a, b);
+}
+
+// Funciones para las operaciones
+function sumar(x, y) {
+    return x + y;
+}
+
+function multiplicar(x, y) {
+    return x * y;
+}
+
+// Pasar funciones como argumentos
+console.log(ejecutarOperacion(5, 3, sumar));        // 8
+console.log(ejecutarOperacion(5, 3, multiplicar));  // 15
+
+// Callback con función anónima
+console.log(ejecutarOperacion(10, 2, function(a, b) {
+    return a - b;
+}));  // 8
+
+// Callback con arrow function
+console.log(ejecutarOperacion(10, 2, (a, b) => a / b));  // 5
+
+// Ejemplo práctico: procesar array
+function procesarArray(arr, callback) {
+    let resultado = [];
+    for (let i = 0; i < arr.length; i++) {
+        resultado.push(callback(arr[i]));
+    }
+    return resultado;
+}
+
+let numeros = [1, 2, 3, 4, 5];
+
+let cuadrados = procesarArray(numeros, x => x * x);
+console.log("Cuadrados:", cuadrados);
+
+let dobles = procesarArray(numeros, x => x * 2);
+console.log("Dobles:", dobles);
+
+// Simulación de operación asíncrona
+function saludarDespuesDeUnRato(nombre, callback) {
+    console.log("Preparando saludo...");
+    // Simular espera
+    setTimeout(function() {
+        let mensaje = "¡Hola, " + nombre + "!";
+        callback(mensaje);
+    }, 1000);
+}
+
+saludarDespuesDeUnRato("Santiago", function(mensaje) {
+    console.log(mensaje);
+});
+                </pre>
+            </div>
+
+            <h2>Rest Parameters y Spread Operator</h2>
+            <p>Permiten trabajar con un número variable de argumentos.</p>
+
+            <div class="code-container">
+                <div class="code-title">Rest y Spread</div>
+                <pre>
+// Rest parameters: agrupa argumentos en un array
+function sumarTodos(...numeros) {
+    let total = 0;
+    for (let num of numeros) {
+        total += num;
+    }
+    return total;
+}
+
+console.log(sumarTodos(1, 2, 3));           // 6
+console.log(sumarTodos(1, 2, 3, 4, 5));     // 15
+console.log(sumarTodos(10, 20, 30, 40));    // 100
+
+// Rest con otros parámetros
+function presentar(nombre, edad, ...pasatiempos) {
+    console.log(`Me llamo ${nombre} y tengo ${edad} años`);
+    console.log("Mis pasatiempos son:");
+    for (let pasatiempo of pasatiempos) {
+        console.log("- " + pasatiempo);
+    }
+}
+
+presentar("Santiago", 20, "Programar", "Leer", "Videojuegos");
+
+// Spread operator: expande un array
+function multiplicar(a, b, c) {
+    return a * b * c;
+}
+
+let numeros = [2, 3, 4];
+console.log(multiplicar(...numeros));  // 24
+
+// Combinar arrays
+let arr1 = [1, 2, 3];
+let arr2 = [4, 5, 6];
+let combinado = [...arr1, ...arr2];
+console.log(combinado);  // [1, 2, 3, 4, 5, 6]
+
+// Copiar arrays
+let original = [1, 2, 3];
+let copia = [...original];
+copia.push(4);
+console.log("Original:", original);  // [1, 2, 3]
+console.log("Copia:", copia);        // [1, 2, 3, 4]
+                </pre>
+            </div>
+
+            <h2>Recursión</h2>
+            <p>Una función recursiva es aquella que se llama a sí misma.</p>
+
+            <div class="code-container">
+                <div class="code-title">Funciones Recursivas</div>
+                <pre>
+// Factorial recursivo
+function factorial(n) {
+    // Caso base
+    if (n === 0 || n === 1) {
+        return 1;
+    }
+    // Caso recursivo
+    return n * factorial(n - 1);
+}
+
+console.log(factorial(5));  // 120 (5 * 4 * 3 * 2 * 1)
+
+// Fibonacci recursivo
+function fibonacci(n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+console.log("Fibonacci(6):", fibonacci(6));  // 8
+
+// Cuenta regresiva
+function cuentaRegresiva(n) {
+    if (n < 0) {
+        return;
+    }
+    console.log(n);
+    cuentaRegresiva(n - 1);
+}
+
+cuentaRegresiva(5);
+
+// Suma de array recursiva
+function sumaArray(arr) {
+    if (arr.length === 0) {
+        return 0;
+    }
+    return arr[0] + sumaArray(arr.slice(1));
+}
+
+console.log(sumaArray([1, 2, 3, 4, 5]));  // 15
+
+// Potencia recursiva
+function potencia(base, exponente) {
+    if (exponente === 0) {
+        return 1;
+    }
+    return base * potencia(base, exponente - 1);
+}
+
+console.log(potencia(2, 5));  // 32
+                </pre>
+            </div>
+
+            <div class="info-box">
+                <strong>Recursión:</strong> Toda función recursiva debe tener:
+                <ul>
+                    <li><strong>Caso base:</strong> Condición que detiene la recursión</li>
+                    <li><strong>Caso recursivo:</strong> Llamada a sí misma con un problema más pequeño</li>
+                </ul>
+            </div>
+
+            <h2>Ejemplo Práctico Completo</h2>
+            <div class="code-container">
+                <div class="code-title">Sistema de Calificaciones</div>
+                <pre>
+// Funciones para un sistema de calificaciones
+
+// Calcular promedio
+function calcularPromedio(notas) {
+    if (notas.length === 0) {
+        return 0;
+    }
+    
+    let suma = notas.reduce((total, nota) => total + nota, 0);
+    return suma / notas.length;
+}
+
+// Determinar estado
+function determinarEstado(promedio) {
+    if (promedio >= 3.0) {
+        return "APROBADO";
+    }
+    return "REPROBADO";
+}
+
+// Obtener calificación
+function obtenerCalificacion(promedio) {
+    if (promedio >= 4.5) return "EXCELENTE";
+    if (promedio >= 4.0) return "SOBRESALIENTE";
+    if (promedio >= 3.5) return "BUENO";
+    if (promedio >= 3.0) return "ACEPTABLE";
+    return "INSUFICIENTE";
+}
+
+// Generar reporte
+function generarReporte(nombre, notas) {
+    console.log("=".repeat(40));
+    console.log(`REPORTE DE ${nombre.toUpperCase()}`);
+    console.log("=".repeat(40));
+    
+    // Mostrar notas
+    console.log("\nNotas:");
+    notas.forEach((nota, i) => {
+        console.log(`  Nota ${i + 1}: ${nota.toFixed(1)}`);
+    });
+    
+    // Calcular y mostrar promedio
+    let promedio = calcularPromedio(notas);
+    console.log(`\nPromedio: ${promedio.toFixed(2)}`);
+    
+    // Determinar estado y calificación
+    let estado = determinarEstado(promedio);
+    let calificacion = obtenerCalificacion(promedio);
+    
+    console.log(`Estado: ${estado}`);
+    console.log(`Calificación: ${calificacion}`);
+    
+    // Mensaje personalizado
+    if (estado === "APROBADO") {
+        console.log("\n¡Felicitaciones! 🎉");
+    } else {
+        console.log("\nDebes mejorar. ¡Ánimo! 💪");
+    }
+    
+    console.log("=".repeat(40) + "\n");
+    
+    return {
+        nombre,
+        notas,
+        promedio,
+        estado,
+        calificacion
+    };
+}
+
+// Procesar múltiples estudiantes
+function procesarEstudiantes(estudiantes) {
+    let aprobados = 0;
+    let reprobados = 0;
+    let reportes = [];
+    
+    for (let est of estudiantes) {
+        let reporte = generarReporte(est.nombre, est.notas);
+        reportes.push(reporte);
+        
+        if (reporte.estado === "APROBADO") {
+            aprobados++;
+        } else {
+            reprobados++;
+        }
+    }
+    
+    // Resumen general
+    console.log("=== RESUMEN GENERAL ===");
+    console.log(`Total de estudiantes: ${estudiantes.length}`);
+    console.log(`Aprobados: ${aprobados}`);
+    console.log(`Reprobados: ${reprobados}`);
+    console.log(`Tasa de aprobación: ${((aprobados/estudiantes.length)*100).toFixed(1)}%`);
+    
+    return reportes;
+}
+
+// Datos de prueba
+let estudiantes = [
+    { nombre: "Santiago García", notas: [4.5, 4.8, 4.6] },
+    { nombre: "Ana Martínez", notas: [3.2, 3.5, 3.8] },
+    { nombre: "Luis Rodríguez", notas: [2.5, 2.8, 2.3] },
+    { nombre: "María López", notas: [4.9, 4.7, 5.0] }
+];
+
+// Ejecutar procesamiento
+let resultados = procesarEstudiantes(estudiantes);
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Mejores Prácticas:</strong>
+                <ul>
+                    <li>Da nombres descriptivos a tus funciones (verbos + sustantivos)</li>
+                    <li>Una función debe hacer una sola cosa (Single Responsibility)</li>
+                    <li>Funciones cortas son mejores (máximo 20-30 líneas)</li>
+                    <li>Usa arrow functions para callbacks cortos</li>
+                    <li>Prefiere funciones puras (sin efectos secundarios)</li>
+                    <li>Documenta funciones complejas con comentarios</li>
+                    <li>Valida los parámetros de entrada</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="ciclos.html" class="nav-button prev">Anterior</a>
+            <a href="arrays.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

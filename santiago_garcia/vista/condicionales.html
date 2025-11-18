@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condicionales en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html" class="active">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Condicionales</h1>
+            <p class="subtitle">If, else y switch para tomar decisiones</p>
+        </header>
+
+        <section class="content-section">
+            <h2>¿Qué son las Condicionales?</h2>
+            <p>Las estructuras condicionales permiten ejecutar diferentes bloques de código según se cumplan o no ciertas condiciones. Son fundamentales para tomar decisiones en un programa.</p>
+
+            <div class="info-box">
+                <strong>Conceptos clave:</strong>
+                <ul>
+                    <li>Las condicionales evalúan expresiones que resultan en <code>true</code> o <code>false</code></li>
+                    <li>Permiten que el programa tome diferentes caminos según las condiciones</li>
+                    <li>Son esenciales para crear lógica compleja en aplicaciones</li>
+                </ul>
+            </div>
+
+            <h2>if - La Condición Básica</h2>
+            <p>La instrucción <code>if</code> ejecuta un bloque de código solo si la condición es verdadera.</p>
+
+            <div class="code-container">
+                <div class="code-title">Sintaxis del if</div>
+                <pre>
+// Sintaxis básica
+if (condicion) {
+    // Código que se ejecuta si la condición es true
+}
+
+// Ejemplo simple
+let edad = 20;
+
+if (edad >= 18) {
+    console.log("Eres mayor de edad");
+}
+
+// Ejemplo con operador lógico
+let nota = 4.5;
+let asistencia = 85;
+
+if (nota >= 3.0 && asistencia >= 80) {
+    console.log("Aprobaste la materia");
+}
+
+// Sin llaves (solo para una línea - no recomendado)
+if (edad >= 18)
+    console.log("Mayor de edad");
+
+// Mejor práctica: siempre usa llaves
+if (edad >= 18) {
+    console.log("Mayor de edad");
+}
+                </pre>
+            </div>
+
+            <h2>if-else - Alternativa</h2>
+            <p>La estructura <code>if-else</code> ejecuta un bloque si la condición es verdadera, y otro bloque diferente si es falsa.</p>
+
+            <div class="code-container">
+                <div class="code-title">if-else</div>
+                <pre>
+let edad = 16;
+
+if (edad >= 18) {
+    console.log("Eres mayor de edad");
+    console.log("Puedes votar");
+} else {
+    console.log("Eres menor de edad");
+    console.log("No puedes votar");
+}
+
+// Ejemplo: sistema de calificaciones
+let nota = 2.5;
+
+if (nota >= 3.0) {
+    console.log("Estado: APROBADO");
+    console.log("¡Felicitaciones!");
+} else {
+    console.log("Estado: REPROBADO");
+    console.log("Debes presentar recuperación");
+}
+
+// Ejemplo: número par o impar
+let numero = 7;
+
+if (numero % 2 === 0) {
+    console.log(numero + " es PAR");
+} else {
+    console.log(numero + " es IMPAR");
+}
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Explicación:</strong> El bloque <code>else</code> solo se ejecuta cuando la condición del <code>if</code> es <code>false</code>. Es una alternativa que cubre todos los casos que no cumplen la condición inicial.
+            </div>
+
+            <h2>if-else if-else - Múltiples Condiciones</h2>
+            <p>Cuando necesitas evaluar múltiples condiciones diferentes, puedes encadenar varios <code>else if</code>.</p>
+
+            <div class="code-container">
+                <div class="code-title">Múltiples condiciones</div>
+                <pre>
+let nota = 4.3;
+
+if (nota >= 4.5) {
+    console.log("Calificación: EXCELENTE");
+} else if (nota >= 4.0) {
+    console.log("Calificación: SOBRESALIENTE");
+} else if (nota >= 3.5) {
+    console.log("Calificación: BUENO");
+} else if (nota >= 3.0) {
+    console.log("Calificación: ACEPTABLE");
+} else {
+    console.log("Calificación: INSUFICIENTE");
+}
+
+// Ejemplo: horario del día
+let hora = 14;
+
+if (hora < 12) {
+    console.log("Buenos días");
+} else if (hora < 18) {
+    console.log("Buenas tardes");
+} else {
+    console.log("Buenas noches");
+}
+
+// Ejemplo: categoría por edad
+let edad = 25;
+
+if (edad < 13) {
+    console.log("Categoría: Niño");
+} else if (edad < 18) {
+    console.log("Categoría: Adolescente");
+} else if (edad < 60) {
+    console.log("Categoría: Adulto");
+} else {
+    console.log("Categoría: Adulto Mayor");
+}
+                </pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Importante:</strong> Las condiciones se evalúan en orden. Una vez que se cumple una condición, se ejecuta ese bloque y se sale de toda la estructura. Las demás condiciones no se evalúan.
+            </div>
+
+            <h2>switch - Selección Múltiple</h2>
+            <p>La estructura <code>switch</code> es útil cuando necesitas comparar una variable con múltiples valores específicos.</p>
+
+            <div class="code-container">
+                <div class="code-title">Sintaxis del switch</div>
+                <pre>
+let dia = 3;
+let nombreDia;
+
+switch (dia) {
+    case 1:
+        nombreDia = "Lunes";
+        break;
+    case 2:
+        nombreDia = "Martes";
+        break;
+    case 3:
+        nombreDia = "Miércoles";
+        break;
+    case 4:
+        nombreDia = "Jueves";
+        break;
+    case 5:
+        nombreDia = "Viernes";
+        break;
+    case 6:
+        nombreDia = "Sábado";
+        break;
+    case 7:
+        nombreDia = "Domingo";
+        break;
+    default:
+        nombreDia = "Día inválido";
+}
+
+console.log("Hoy es: " + nombreDia);  // Hoy es: Miércoles
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Componentes del switch:</strong>
+                <ul>
+                    <li><code>switch(expresion)</code>: La expresión a evaluar</li>
+                    <li><code>case valor:</code>: Cada caso posible</li>
+                    <li><code>break</code>: Detiene la ejecución y sale del switch</li>
+                    <li><code>default</code>: Se ejecuta si ningún caso coincide (opcional)</li>
+                </ul>
+            </div>
+
+            <h3>switch - Casos Múltiples</h3>
+            <div class="code-container">
+                <div class="code-title">Agrupando casos</div>
+                <pre>
+let mes = "febrero";
+let diasEnMes;
+
+switch (mes.toLowerCase()) {
+    case "enero":
+    case "marzo":
+    case "mayo":
+    case "julio":
+    case "agosto":
+    case "octubre":
+    case "diciembre":
+        diasEnMes = 31;
+        break;
+    
+    case "abril":
+    case "junio":
+    case "septiembre":
+    case "noviembre":
+        diasEnMes = 30;
+        break;
+    
+    case "febrero":
+        diasEnMes = 28;  // Sin considerar años bisiestos
+        break;
+    
+    default:
+        diasEnMes = "Mes inválido";
+}
+
+console.log(mes + " tiene " + diasEnMes + " días");
+
+// Ejemplo: menú de operaciones
+let operacion = "+";
+let a = 10;
+let b = 5;
+let resultado;
+
+switch (operacion) {
+    case "+":
+        resultado = a + b;
+        console.log(a + " + " + b + " = " + resultado);
+        break;
+    case "-":
+        resultado = a - b;
+        console.log(a + " - " + b + " = " + resultado);
+        break;
+    case "*":
+        resultado = a * b;
+        console.log(a + " * " + b + " = " + resultado);
+        break;
+    case "/":
+        if (b !== 0) {
+            resultado = a / b;
+            console.log(a + " / " + b + " = " + resultado);
+        } else {
+            console.log("Error: División por cero");
+        }
+        break;
+    default:
+        console.log("Operación no válida");
+}
+                </pre>
+            </div>
+
+            <h2>Operador Ternario - If Abreviado</h2>
+            <p>Para condiciones simples, el operador ternario ofrece una sintaxis más corta.</p>
+
+            <div class="code-container">
+                <div class="code-title">Operador Ternario</div>
+                <pre>
+// Sintaxis: condicion ? valorSiTrue : valorSiFalse
+
+let edad = 20;
+let mensaje = edad >= 18 ? "Mayor de edad" : "Menor de edad";
+console.log(mensaje);  // "Mayor de edad"
+
+// Comparación con if-else
+let nota = 4.0;
+let estado;
+
+// Con if-else
+if (nota >= 3.0) {
+    estado = "Aprobado";
+} else {
+    estado = "Reprobado";
+}
+
+// Con ternario (más corto)
+estado = nota >= 3.0 ? "Aprobado" : "Reprobado";
+console.log(estado);
+
+// Ternarios anidados
+let puntos = 85;
+let letra = 
+    puntos >= 90 ? "A" :
+    puntos >= 80 ? "B" :
+    puntos >= 70 ? "C" :
+    puntos >= 60 ? "D" : "F";
+console.log("Calificación: " + letra);
+
+// En asignaciones
+let descuento = edad >= 60 ? 0.20 : 0.10;
+let precioFinal = 100 - (100 * descuento);
+console.log("Precio final: $" + precioFinal);
+                </pre>
+            </div>
+
+            <h2>Condicionales Anidadas</h2>
+            <p>Puedes colocar una estructura condicional dentro de otra para evaluar condiciones más complejas.</p>
+
+            <div class="code-container">
+                <div class="code-title">if anidados</div>
+                <pre>
+let edad = 25;
+let tieneLicencia = true;
+let tieneExperiencia = false;
+
+if (edad >= 18) {
+    console.log("Es mayor de edad");
+    
+    if (tieneLicencia) {
+        console.log("Tiene licencia de conducir");
+        
+        if (tieneExperiencia) {
+            console.log("Puede alquilar cualquier vehículo");
+        } else {
+            console.log("Solo puede alquilar vehículos básicos");
+        }
+    } else {
+        console.log("Necesita obtener licencia de conducir");
+    }
+} else {
+    console.log("Debe ser mayor de edad");
+}
+
+// Mejor práctica: simplificar con operadores lógicos
+if (edad >= 18 && tieneLicencia && tieneExperiencia) {
+    console.log("Puede alquilar cualquier vehículo");
+} else if (edad >= 18 && tieneLicencia) {
+    console.log("Solo puede alquilar vehículos básicos");
+} else if (edad >= 18) {
+    console.log("Necesita obtener licencia");
+} else {
+    console.log("Debe ser mayor de edad");
+}
+                </pre>
+            </div>
+
+            <div class="info-box">
+                <strong>Consejo:</strong> Evita anidar demasiadas condicionales. Si tu código tiene más de 3 niveles de anidación, considera refactorizar usando operadores lógicos o funciones.
+            </div>
+
+            <h2>Truthy y Falsy en Condicionales</h2>
+            <p>En JavaScript, cualquier valor puede evaluarse como <code>true</code> o <code>false</code> en un contexto booleano.</p>
+
+            <div class="code-container">
+                <div class="code-title">Valores Truthy y Falsy</div>
+                <pre>
+// Valores FALSY (se evalúan como false):
+// false, 0, "", null, undefined, NaN
+
+if (false) {
+    console.log("No se ejecuta");
+}
+
+if (0) {
+    console.log("No se ejecuta");
+}
+
+if ("") {
+    console.log("No se ejecuta");
+}
+
+if (null) {
+    console.log("No se ejecuta");
+}
+
+// Valores TRUTHY (todos los demás)
+if (true) {
+    console.log("Se ejecuta");
+}
+
+if (42) {
+    console.log("Se ejecuta");
+}
+
+if ("texto") {
+    console.log("Se ejecuta");
+}
+
+if ([]) {  // Array vacío es truthy
+    console.log("Se ejecuta");
+}
+
+// Uso práctico: validación
+let nombre = "";
+
+if (nombre) {
+    console.log("Hola, " + nombre);
+} else {
+    console.log("Por favor ingresa tu nombre");
+}
+
+// Validar existencia de valor
+let usuario = null;
+
+if (usuario) {
+    console.log("Usuario autenticado: " + usuario);
+} else {
+    console.log("No hay usuario autenticado");
+}
+                </pre>
+            </div>
+
+            <h2>Guard Clauses (Cláusulas de Guardia)</h2>
+            <p>Las guard clauses son una técnica para hacer el código más legible manejando casos especiales al inicio.</p>
+
+            <div class="code-container">
+                <div class="code-title">Guard Clauses</div>
+                <pre>
+// Sin guard clauses (código anidado)
+function procesarPago(monto, usuario) {
+    if (usuario) {
+        if (usuario.saldoSuficiente) {
+            if (monto > 0) {
+                console.log("Procesando pago de $" + monto);
+                return true;
+            } else {
+                console.log("Monto inválido");
+                return false;
+            }
+        } else {
+            console.log("Saldo insuficiente");
+            return false;
+        }
+    } else {
+        console.log("Usuario no válido");
+        return false;
+    }
+}
+
+// Con guard clauses (más legible)
+function procesarPagoMejorado(monto, usuario) {
+    // Verificaciones al inicio
+    if (!usuario) {
+        console.log("Usuario no válido");
+        return false;
+    }
+    
+    if (!usuario.saldoSuficiente) {
+        console.log("Saldo insuficiente");
+        return false;
+    }
+    
+    if (monto <= 0) {
+        console.log("Monto inválido");
+        return false;
+    }
+    
+    // Lógica principal sin anidación
+    console.log("Procesando pago de $" + monto);
+    return true;
+}
+                </pre>
+            </div>
+
+            <h2>Ejemplo Práctico Completo</h2>
+            <div class="code-container">
+                <div class="code-title">Sistema de Autenticación</div>
+                <pre>
+// Sistema simple de login
+function verificarAcceso(usuario, contrasena, intentos) {
+    console.log("=== SISTEMA DE ACCESO ===\n");
+    
+    // Guard clause: verificar intentos
+    if (intentos >= 3) {
+        console.log("ERROR: Cuenta bloqueada");
+        console.log("Has excedido el número de intentos");
+        return false;
+    }
+    
+    // Guard clause: campos vacíos
+    if (!usuario || !contrasena) {
+        console.log("ERROR: Campos vacíos");
+        console.log("Por favor completa todos los campos");
+        return false;
+    }
+    
+    // Credenciales correctas (simulado)
+    const USUARIO_CORRECTO = "santiago";
+    const CONTRASENA_CORRECTA = "js2024";
+    
+    // Verificar usuario
+    if (usuario !== USUARIO_CORRECTO) {
+        console.log("ERROR: Usuario incorrecto");
+        console.log("Intentos restantes: " + (2 - intentos));
+        return false;
+    }
+    
+    // Verificar contraseña
+    if (contrasena !== CONTRASENA_CORRECTA) {
+        console.log("ERROR: Contraseña incorrecta");
+        console.log("Intentos restantes: " + (2 - intentos));
+        return false;
+    }
+    
+    // Acceso concedido
+    console.log("EXITO: Acceso concedido");
+    console.log("Bienvenido, " + usuario + "!");
+    
+    // Determinar nivel de permisos
+    let nivelPermiso;
+    switch (usuario) {
+        case "admin":
+            nivelPermiso = "Administrador";
+            break;
+        case "santiago":
+            nivelPermiso = "Usuario Premium";
+            break;
+        default:
+            nivelPermiso = "Usuario Estándar";
+    }
+    
+    console.log("Nivel de acceso: " + nivelPermiso);
+    return true;
+}
+
+// Pruebas del sistema
+console.log("--- Prueba 1: Acceso exitoso ---");
+verificarAcceso("santiago", "js2024", 0);
+
+console.log("\n--- Prueba 2: Usuario incorrecto ---");
+verificarAcceso("juan", "js2024", 0);
+
+console.log("\n--- Prueba 3: Cuenta bloqueada ---");
+verificarAcceso("santiago", "js2024", 3);
+
+console.log("\n--- Prueba 4: Campos vacíos ---");
+verificarAcceso("", "", 0);
+                </pre>
+            </div>
+
+            <h2>Calculadora de Notas Completa</h2>
+            <div class="code-container">
+                <div class="code-title">Calculadora de Calificaciones</div>
+                <pre>
+function calcularCalificacion(nota1, nota2, nota3, asistencia) {
+    console.log("=== CALCULADORA DE CALIFICACIONES ===\n");
+    
+    // Validar que las notas estén en rango válido
+    if (nota1 < 0 || nota1 > 5 || 
+        nota2 < 0 || nota2 > 5 || 
+        nota3 < 0 || nota3 > 5) {
+        console.log("ERROR: Las notas deben estar entre 0 y 5");
+        return;
+    }
+    
+    // Validar asistencia
+    if (asistencia < 0 || asistencia > 100) {
+        console.log("ERROR: La asistencia debe estar entre 0 y 100%");
+        return;
+    }
+    
+    // Calcular promedio
+    let promedio = (nota1 + nota2 + nota3) / 3;
+    
+    // Mostrar notas
+    console.log("Nota 1:", nota1.toFixed(1));
+    console.log("Nota 2:", nota2.toFixed(1));
+    console.log("Nota 3:", nota3.toFixed(1));
+    console.log("Promedio:", promedio.toFixed(2));
+    console.log("Asistencia:", asistencia + "%\n");
+    
+    // Verificar asistencia mínima
+    if (asistencia < 80) {
+        console.log("REPROBADO por inasistencia");
+        console.log("Se requiere mínimo 80% de asistencia");
+        console.log("Tu asistencia: " + asistencia + "%");
+        return;
+    }
+    
+    // Determinar estado según promedio
+    let estado, mensaje, calificacion;
+    
+    if (promedio >= 4.5) {
+        estado = "APROBADO";
+        mensaje = "¡Excelente trabajo!";
+        calificacion = "EXCELENTE";
+    } else if (promedio >= 4.0) {
+        estado = "APROBADO";
+        mensaje = "¡Muy buen desempeño!";
+        calificacion = "SOBRESALIENTE";
+    } else if (promedio >= 3.5) {
+        estado = "APROBADO";
+        mensaje = "Buen trabajo";
+        calificacion = "BUENO";
+    } else if (promedio >= 3.0) {
+        estado = "APROBADO";
+        mensaje = "Aprobaste, pero puedes mejorar";
+        calificacion = "ACEPTABLE";
+    } else if (promedio >= 2.0) {
+        estado = "REPROBADO";
+        mensaje = "Debes presentar examen de recuperación";
+        calificacion = "INSUFICIENTE";
+    } else {
+        estado = "REPROBADO";
+        mensaje = "Debes cursar nuevamente la materia";
+        calificacion = "DEFICIENTE";
+    }
+    
+    // Mostrar resultado final
+    console.log("Estado: " + estado);
+    console.log("Calificación: " + calificacion);
+    console.log(mensaje);
+}
+
+// Ejemplos de uso
+calcularCalificacion(4.5, 4.8, 4.6, 95);
+console.log("\n" + "=".repeat(40) + "\n");
+calcularCalificacion(3.2, 3.5, 3.8, 85);
+console.log("\n" + "=".repeat(40) + "\n");
+calcularCalificacion(2.5, 2.8, 2.3, 70);
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Mejores Prácticas:</strong>
+                <ul>
+                    <li>Usa <code>===</code> en lugar de <code>==</code> para comparaciones</li>
+                    <li>Siempre usa llaves <code>{}</code> incluso para una sola línea</li>
+                    <li>Evita anidar más de 3 niveles de condicionales</li>
+                    <li>Usa guard clauses para reducir anidación</li>
+                    <li>Usa <code>switch</code> cuando compares una variable con muchos valores específicos</li>
+                    <li>Usa operador ternario solo para condiciones simples</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="operadores.html" class="nav-button prev">Anterior</a>
+            <a href="ciclos.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

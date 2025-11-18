@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciclos en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html" class="active">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Ciclos en JavaScript</h1>
+            <p class="subtitle">For, while y como repetir código</p>
+            <div class="image-container">
+                <img src="../Assets/imagenes/loops-concept.svg" alt="Loops">
+            </div>
+        </header>
+
+        <section class="content-section">
+            <h2>¿Qué son los Ciclos?</h2>
+            <p>Los ciclos (o bucles) permiten ejecutar un bloque de código múltiples veces de manera automática. Son fundamentales para trabajar con colecciones de datos y realizar tareas repetitivas.</p>
+
+            <div class="info-box">
+                <strong>Por qué usar ciclos:</strong>
+                <ul>
+                    <li>Evitan código repetitivo</li>
+                    <li>Permiten procesar grandes cantidades de datos</li>
+                    <li>Hacen el código más mantenible y escalable</li>
+                </ul>
+            </div>
+
+            <h2>Ciclo for - El Más Común</h2>
+            <p>El ciclo <code>for</code> es ideal cuando sabes exactamente cuántas veces quieres repetir una acción.</p>
+
+            <div class="code-container">
+                <div class="code-title">Sintaxis del for</div>
+                <pre>
+// Sintaxis: for (inicialización; condición; actualización)
+for (let i = 0; i < 5; i++) {
+    console.log("Iteración número: " + i);
+}
+// Imprime:
+// Iteración número: 0
+// Iteración número: 1
+// Iteración número: 2
+// Iteración número: 3
+// Iteración número: 4
+
+// Ejemplo: tabla de multiplicar
+console.log("Tabla del 5:");
+for (let i = 1; i <= 10; i++) {
+    console.log("5 x " + i + " = " + (5 * i));
+}
+
+// Ejemplo: sumar números del 1 al 10
+let suma = 0;
+for (let i = 1; i <= 10; i++) {
+    suma += i;
+}
+console.log("La suma de 1 a 10 es: " + suma);  // 55
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Componentes del for:</strong>
+                <ul>
+                    <li><code>let i = 0</code>: Inicialización (se ejecuta una sola vez)</li>
+                    <li><code>i < 5</code>: Condición (se verifica antes de cada iteración)</li>
+                    <li><code>i++</code>: Actualización (se ejecuta después de cada iteración)</li>
+                </ul>
+            </div>
+
+            <h3>Variaciones del for</h3>
+            <div class="code-container">
+                <div class="code-title">Diferentes usos del for</div>
+                <pre>
+// Contar hacia atrás
+for (let i = 10; i >= 1; i--) {
+    console.log(i);
+}
+console.log("¡Despegue!");
+
+// Incrementar de 2 en 2
+for (let i = 0; i <= 20; i += 2) {
+    console.log(i);  // 0, 2, 4, 6, 8, 10...
+}
+
+// Recorrer un string
+let nombre = "Santiago";
+for (let i = 0; i < nombre.length; i++) {
+    console.log("Letra " + (i + 1) + ": " + nombre[i]);
+}
+
+// For con múltiples variables
+for (let i = 0, j = 10; i < 5; i++, j--) {
+    console.log("i: " + i + ", j: " + j);
+}
+                </pre>
+            </div>
+
+            <h2>Ciclo while - Mientras Se Cumpla</h2>
+            <p>El ciclo <code>while</code> se repite mientras la condición sea verdadera. Útil cuando no sabes cuántas iteraciones necesitarás.</p>
+
+            <div class="code-container">
+                <div class="code-title">Ciclo while</div>
+                <pre>
+// Sintaxis básica
+let contador = 0;
+
+while (contador < 5) {
+    console.log("Contador: " + contador);
+    contador++;
+}
+
+// Ejemplo: adivinar número
+let numeroSecreto = 7;
+let intento = 0;
+let adivinado = false;
+
+while (!adivinado && intento < 10) {
+    intento++;
+    let numeroAleatorio = Math.floor(Math.random() * 10) + 1;
+    console.log("Intento " + intento + ": " + numeroAleatorio);
+    
+    if (numeroAleatorio === numeroSecreto) {
+        console.log("¡Adivinaste en " + intento + " intentos!");
+        adivinado = true;
+    }
+}
+
+if (!adivinado) {
+    console.log("No adivinaste. El número era: " + numeroSecreto);
+}
+
+// Ejemplo: validar entrada
+let edad = -1;
+
+while (edad < 0 || edad > 120) {
+    // Simulando entrada del usuario
+    edad = Math.floor(Math.random() * 150);
+    console.log("Edad ingresada: " + edad);
+    
+    if (edad < 0 || edad > 120) {
+        console.log("Edad inválida. Intenta de nuevo.");
+    }
+}
+
+console.log("Edad válida: " + edad);
+                </pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Cuidado con bucles infinitos:</strong> Asegúrate de que la condición eventualmente se vuelva <code>false</code>, o tendrás un bucle infinito que podría colgar tu programa.
+            </div>
+
+            <h2>Ciclo do-while - Ejecuta Al Menos Una Vez</h2>
+            <p>Similar a <code>while</code>, pero la condición se evalúa DESPUÉS de ejecutar el código, garantizando al menos una ejecución.</p>
+
+            <div class="code-container">
+                <div class="code-title">Ciclo do-while</div>
+                <pre>
+// Sintaxis
+let contador = 0;
+
+do {
+    console.log("Contador: " + contador);
+    contador++;
+} while (contador < 5);
+
+// Diferencia con while
+let numero = 10;
+
+// while: no se ejecuta
+while (numero < 5) {
+    console.log("Este mensaje NO se muestra");
+}
+
+// do-while: se ejecuta una vez
+do {
+    console.log("Este mensaje SÍ se muestra una vez");
+} while (numero < 5);
+
+// Ejemplo práctico: menú de opciones
+let opcion;
+do {
+    // Simulando menú
+    console.log("\n=== MENÚ ===");
+    console.log("1. Ver perfil");
+    console.log("2. Configuración");
+    console.log("3. Salir");
+    
+    // Simular selección aleatoria para demo
+    opcion = Math.floor(Math.random() * 4);
+    console.log("Opción seleccionada: " + opcion);
+    
+    switch (opcion) {
+        case 1:
+            console.log("Mostrando perfil...");
+            break;
+        case 2:
+            console.log("Abriendo configuración...");
+            break;
+        case 3:
+            console.log("Saliendo del programa...");
+            break;
+        default:
+            console.log("Opción inválida");
+    }
+} while (opcion !== 3);
+                </pre>
+            </div>
+
+            <h2>for...of - Iterar Sobre Valores</h2>
+            <p>El ciclo <code>for...of</code> itera sobre los valores de un iterable (arrays, strings, etc).</p>
+
+            <div class="code-container">
+                <div class="code-title">for...of</div>
+                <pre>
+// Iterar sobre un array
+let frutas = ["Manzana", "Banana", "Naranja", "Uva"];
+
+for (let fruta of frutas) {
+    console.log("Me gusta la " + fruta);
+}
+
+// Iterar sobre un string
+let palabra = "JavaScript";
+let vocales = 0;
+
+for (let letra of palabra) {
+    if ("aeiouAEIOU".includes(letra)) {
+        vocales++;
+    }
+}
+console.log("Vocales en '" + palabra + "': " + vocales);
+
+// Iterar sobre números
+let numeros = [1, 2, 3, 4, 5];
+let suma = 0;
+
+for (let num of numeros) {
+    suma += num;
+}
+console.log("Suma total: " + suma);
+
+// Con índice usando entries()
+let colores = ["Rojo", "Verde", "Azul"];
+
+for (let [indice, color] of colores.entries()) {
+    console.log(`Color ${indice + 1}: ${color}`);
+}
+                </pre>
+            </div>
+
+            <h2>for...in - Iterar Sobre Propiedades</h2>
+            <p>El ciclo <code>for...in</code> itera sobre las propiedades (keys) de un objeto.</p>
+
+            <div class="code-container">
+                <div class="code-title">for...in</div>
+                <pre>
+// Iterar sobre propiedades de un objeto
+let persona = {
+    nombre: "Santiago",
+    edad: 20,
+    ciudad: "Bogotá",
+    estudiante: true
+};
+
+for (let propiedad in persona) {
+    console.log(propiedad + ": " + persona[propiedad]);
+}
+// Imprime:
+// nombre: Santiago
+// edad: 20
+// ciudad: Bogotá
+// estudiante: true
+
+// Con arrays (no recomendado, usa for...of en su lugar)
+let numeros = [10, 20, 30, 40];
+
+for (let indice in numeros) {
+    console.log("Índice " + indice + ": " + numeros[indice]);
+}
+
+// Ejemplo: contar propiedades
+let config = {
+    tema: "oscuro",
+    idioma: "español",
+    notificaciones: true,
+    volumen: 80
+};
+
+let totalConfig = 0;
+for (let key in config) {
+    totalConfig++;
+}
+console.log("Total de configuraciones: " + totalConfig);
+                </pre>
+            </div>
+
+            <div class="info-box">
+                <strong>for...of vs for...in:</strong>
+                <ul>
+                    <li><code>for...of</code>: Itera sobre VALUES (valores)</li>
+                    <li><code>for...in</code>: Itera sobre KEYS (propiedades/índices)</li>
+                </ul>
+            </div>
+
+            <h2>break - Salir del Ciclo</h2>
+            <p>La instrucción <code>break</code> termina el ciclo inmediatamente.</p>
+
+            <div class="code-container">
+                <div class="code-title">Usando break</div>
+                <pre>
+// Buscar un número específico
+let numeros = [5, 12, 8, 23, 15, 30, 9];
+let buscar = 23;
+let encontrado = false;
+
+for (let i = 0; i < numeros.length; i++) {
+    console.log("Revisando: " + numeros[i]);
+    
+    if (numeros[i] === buscar) {
+        console.log("¡Encontrado en la posición " + i + "!");
+        encontrado = true;
+        break;  // Sale del ciclo
+    }
+}
+
+if (!encontrado) {
+    console.log("Número no encontrado");
+}
+
+// Validar contraseña con intentos limitados
+let intentosMaximos = 3;
+let intentos = 0;
+let contrasenaCorrecta = "js2024";
+
+while (intentos < intentosMaximos) {
+    intentos++;
+    // Simular entrada de contraseña
+    let entrada = intentos === 2 ? "js2024" : "incorrecta";
+    
+    console.log("Intento " + intentos + ": " + entrada);
+    
+    if (entrada === contrasenaCorrecta) {
+        console.log("¡Acceso concedido!");
+        break;
+    }
+    
+    if (intentos < intentosMaximos) {
+        console.log("Contraseña incorrecta. Intentos restantes: " + 
+                    (intentosMaximos - intentos));
+    }
+}
+
+if (intentos === intentosMaximos) {
+    console.log("Cuenta bloqueada");
+}
+                </pre>
+            </div>
+
+            <h2>continue - Saltar Iteración</h2>
+            <p>La instrucción <code>continue</code> salta a la siguiente iteración del ciclo.</p>
+
+            <div class="code-container">
+                <div class="code-title">Usando continue</div>
+                <pre>
+// Imprimir solo números pares
+for (let i = 1; i <= 10; i++) {
+    if (i % 2 !== 0) {
+        continue;  // Salta los impares
+    }
+    console.log(i);  // Solo imprime pares: 2, 4, 6, 8, 10
+}
+
+// Procesar solo elementos válidos
+let datos = [10, -5, 20, 0, 15, -3, 30];
+let suma = 0;
+
+for (let numero of datos) {
+    if (numero <= 0) {
+        console.log("Saltando número inválido: " + numero);
+        continue;
+    }
+    
+    suma += numero;
+    console.log("Sumando: " + numero);
+}
+
+console.log("Suma de números positivos: " + suma);
+
+// Filtrar palabras cortas
+let palabras = ["Hola", "JavaScript", "es", "un", "lenguaje", "de", "programación"];
+
+console.log("Palabras con más de 3 letras:");
+for (let palabra of palabras) {
+    if (palabra.length <= 3) {
+        continue;
+    }
+    console.log(palabra);
+}
+                </pre>
+            </div>
+
+            <h2>Ciclos Anidados</h2>
+            <p>Puedes colocar un ciclo dentro de otro para trabajar con estructuras multidimensionales.</p>
+
+            <div class="code-container">
+                <div class="code-title">Ciclos anidados</div>
+                <pre>
+// Tabla de multiplicar completa
+console.log("=== TABLAS DE MULTIPLICAR ===\n");
+
+for (let tabla = 1; tabla <= 5; tabla++) {
+    console.log("Tabla del " + tabla + ":");
+    
+    for (let numero = 1; numero <= 10; numero++) {
+        console.log(tabla + " x " + numero + " = " + (tabla * numero));
+    }
+    
+    console.log("");  // Línea en blanco
+}
+
+// Patrón de asteriscos
+console.log("=== PATRÓN ===");
+for (let fila = 1; fila <= 5; fila++) {
+    let linea = "";
+    for (let col = 1; col <= fila; col++) {
+        linea += "* ";
+    }
+    console.log(linea);
+}
+// Imprime:
+// *
+// * *
+// * * *
+// * * * *
+// * * * * *
+
+// Matriz (array 2D)
+let matriz = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+];
+
+console.log("=== MATRIZ ===");
+for (let i = 0; i < matriz.length; i++) {
+    let fila = "";
+    for (let j = 0; j < matriz[i].length; j++) {
+        fila += matriz[i][j] + " ";
+    }
+    console.log(fila);
+}
+                </pre>
+            </div>
+
+            <h2>Métodos de Array con Funciones de Iteración</h2>
+            <p>JavaScript ofrece métodos modernos para iterar arrays de forma más elegante.</p>
+
+            <div class="code-container">
+                <div class="code-title">forEach, map, filter</div>
+                <pre>
+let numeros = [1, 2, 3, 4, 5];
+
+// forEach: ejecuta una función por cada elemento
+console.log("=== forEach ===");
+numeros.forEach(function(numero, indice) {
+    console.log(`Índice ${indice}: ${numero}`);
+});
+
+// map: crea un nuevo array transformando cada elemento
+console.log("\n=== map ===");
+let dobles = numeros.map(function(numero) {
+    return numero * 2;
+});
+console.log("Originales:", numeros);
+console.log("Dobles:", dobles);
+
+// filter: crea un nuevo array con elementos que cumplen condición
+console.log("\n=== filter ===");
+let pares = numeros.filter(function(numero) {
+    return numero % 2 === 0;
+});
+console.log("Solo pares:", pares);
+
+// Con arrow functions (más corto)
+let cuadrados = numeros.map(n => n ** 2);
+console.log("Cuadrados:", cuadrados);
+
+// Ejemplo práctico: procesar lista de estudiantes
+let estudiantes = [
+    { nombre: "Ana", nota: 4.5 },
+    { nombre: "Luis", nota: 3.2 },
+    { nombre: "María", nota: 4.8 },
+    { nombre: "Carlos", nota: 2.9 }
+];
+
+console.log("\n=== ESTUDIANTES ===");
+
+// Listar todos
+estudiantes.forEach(est => {
+    console.log(`${est.nombre}: ${est.nota}`);
+});
+
+// Filtrar aprobados
+let aprobados = estudiantes.filter(est => est.nota >= 3.0);
+console.log("\nAprobados:", aprobados.length);
+
+// Nombres en mayúsculas
+let nombres = estudiantes.map(est => est.nombre.toUpperCase());
+console.log("Nombres:", nombres);
+                </pre>
+            </div>
+
+            <h2>Ejemplo Práctico Completo</h2>
+            <div class="code-container">
+                <div class="code-title">Sistema de Inventario</div>
+                <pre>
+// Sistema de gestión de inventario
+let inventario = [
+    { id: 1, producto: "Laptop", precio: 1200, cantidad: 5 },
+    { id: 2, producto: "Mouse", precio: 25, cantidad: 50 },
+    { id: 3, producto: "Teclado", precio: 75, cantidad: 30 },
+    { id: 4, producto: "Monitor", precio: 300, cantidad: 10 },
+    { id: 5, producto: "Audífonos", precio: 50, cantidad: 0 }
+];
+
+console.log("=== SISTEMA DE INVENTARIO ===\n");
+
+// 1. Mostrar todos los productos
+console.log("1. LISTADO COMPLETO:");
+for (let item of inventario) {
+    let estado = item.cantidad > 0 ? "Disponible" : "Agotado";
+    console.log(`${item.id}. ${item.producto} - $${item.precio} - ${item.cantidad} unidades (${estado})`);
+}
+
+// 2. Calcular valor total del inventario
+let valorTotal = 0;
+for (let item of inventario) {
+    valorTotal += item.precio * item.cantidad;
+}
+console.log(`\n2. VALOR TOTAL DEL INVENTARIO: $${valorTotal}`);
+
+// 3. Productos con bajo stock (menos de 10 unidades)
+console.log("\n3. ALERTA: BAJO STOCK");
+for (let item of inventario) {
+    if (item.cantidad > 0 && item.cantidad < 10) {
+        console.log(`ALERTA: ${item.producto}: Solo ${item.cantidad} unidades`);
+    }
+}
+
+// 4. Productos agotados
+console.log("\n4. PRODUCTOS AGOTADOS:");
+let agotados = 0;
+for (let item of inventario) {
+    if (item.cantidad === 0) {
+        console.log(`${item.producto}`);
+        agotados++;
+    }
+}
+console.log(`Total agotados: ${agotados}`);
+
+// 5. Producto más caro
+console.log("\n5. PRODUCTO MÁS CARO:");
+let masCaro = inventario[0];
+for (let i = 1; i < inventario.length; i++) {
+    if (inventario[i].precio > masCaro.precio) {
+        masCaro = inventario[i];
+    }
+}
+console.log(`${masCaro.producto}: $${masCaro.precio}`);
+
+// 6. Simular ventas
+console.log("\n6. SIMULACIÓN DE VENTAS:");
+let ventas = [
+    { productoId: 2, cantidad: 5 },
+    { productoId: 3, cantidad: 2 },
+    { productoId: 5, cantidad: 1 }  // Este está agotado
+];
+
+for (let venta of ventas) {
+    // Buscar producto
+    let producto = null;
+    for (let item of inventario) {
+        if (item.id === venta.productoId) {
+            producto = item;
+            break;
+        }
+    }
+    
+    if (!producto) {
+        console.log(`Producto ID ${venta.productoId} no encontrado`);
+        continue;
+    }
+    
+    // Verificar disponibilidad
+    if (producto.cantidad >= venta.cantidad) {
+        producto.cantidad -= venta.cantidad;
+        let total = producto.precio * venta.cantidad;
+        console.log(`Venta: ${venta.cantidad}x ${producto.producto} = $${total}`);
+        console.log(`   Stock restante: ${producto.cantidad}`);
+    } else {
+        console.log(`ERROR: Stock insuficiente de ${producto.producto}`);
+        console.log(`   Solicitado: ${venta.cantidad}, Disponible: ${producto.cantidad}`);
+    }
+}
+
+// 7. Resumen final
+console.log("\n7. RESUMEN FINAL:");
+let totalProductos = inventario.length;
+let disponibles = 0;
+
+for (let item of inventario) {
+    if (item.cantidad > 0) {
+        disponibles++;
+    }
+}
+
+console.log(`Total de productos: ${totalProductos}`);
+console.log(`Disponibles: ${disponibles}`);
+console.log(`Agotados: ${totalProductos - disponibles}`);
+                </pre>
+            </div>
+
+            <div class="success-box">
+                <strong>Mejores Prácticas:</strong>
+                <ul>
+                    <li>Usa <code>for</code> cuando sepas el número de iteraciones</li>
+                    <li>Usa <code>while</code> cuando la condición dependa de lógica compleja</li>
+                    <li>Usa <code>for...of</code> para iterar arrays y strings</li>
+                    <li>Usa <code>for...in</code> para iterar propiedades de objetos</li>
+                    <li>Prefiere métodos de array (<code>forEach</code>, <code>map</code>, <code>filter</code>) cuando sea apropiado</li>
+                    <li>Ten cuidado con bucles infinitos</li>
+                    <li>Usa <code>break</code> y <code>continue</code> con moderación</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="condicionales.html" class="nav-button prev">Anterior</a>
+            <a href="funciones.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

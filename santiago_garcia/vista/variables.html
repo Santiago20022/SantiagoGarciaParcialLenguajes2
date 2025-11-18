@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables en JavaScript</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">JS Tutorial</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="variables.html" class="active">Variables</a></li>
+                <li><a href="tipos-datos.html">Tipos de Datos</a></li>
+                <li><a href="operadores.html">Operadores</a></li>
+                <li><a href="condicionales.html">Condicionales</a></li>
+                <li><a href="ciclos.html">Ciclos</a></li>
+                <li><a href="funciones.html">Funciones</a></li>
+                <li><a href="arrays.html">Arrays</a></li>
+                <li><a href="objetos.html">Objetos</a></li>
+                <li><a href="dom.html">DOM</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Variables en JavaScript</h1>
+            <p class="subtitle">Como declarar y usar variables</p>
+            <div class="image-container">
+                <img src="../Assets/imagenes/variables-concept.svg" alt="Variables">
+            </div>
+        </header>
+
+        <section class="content-section">
+            <h2>¿Qué es una Variable?</h2>
+            <p>Una variable es un contenedor que almacena información en la memoria de la computadora. Puedes pensar en una variable como una caja etiquetada donde guardas datos que puedes usar más tarde en tu programa.</p>
+            
+            <div class="info-box">
+                <strong>Importante:</strong> Las variables sirven para guardar información que podemos usar después en el programa.
+            </div>
+
+            <h2>Formas de Declarar Variables</h2>
+            <p>En JavaScript tenemos tres formas de declarar variables:</p>
+
+            <h3>1. var (Forma antigua)</h3>
+            <p><code>var</code> es la forma tradicional de declarar variables en JavaScript. Aunque todavía funciona, no se recomienda usarla en código moderno.</p>
+            
+            <div class="code-container">
+                <div class="code-title">Ejemplo con var</div>
+                <pre>
+var nombre = "Santiago";
+var edad = 20;
+var estaEstudiando = true;
+
+console.log(nombre);  // Imprime: Santiago
+console.log(edad);    // Imprime: 20
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Explicación:</strong> En este ejemplo declaramos tres variables usando <code>var</code>. La primera almacena un texto, la segunda un número, y la tercera un valor booleano.
+            </div>
+
+            <h3>2. let (Recomendado para valores que cambian)</h3>
+            <p><code>let</code> permite declarar variables cuyo valor puede cambiar durante la ejecución del programa.</p>
+
+            <div class="code-container">
+                <div class="code-title">Ejemplo con let</div>
+                <pre>
+let puntos = 0;
+console.log(puntos);  // Imprime: 0
+
+puntos = 10;
+console.log(puntos);  // Imprime: 10
+
+puntos = puntos + 5;
+console.log(puntos);  // Imprime: 15
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Explicación:</strong> La variable <code>puntos</code> comienza en 0, luego cambia a 10, y finalmente se incrementa en 5. Esto es posible porque usamos <code>let</code>.
+            </div>
+
+            <h3>3. const (Recomendado para valores constantes)</h3>
+            <p><code>const</code> se usa para declarar variables cuyo valor NO debe cambiar. Intenta mantener el valor constante.</p>
+
+            <div class="code-container">
+                <div class="code-title">Ejemplo con const</div>
+                <pre>
+const PI = 3.14159;
+const NOMBRE_APP = "Mi Aplicación";
+const MAX_INTENTOS = 3;
+
+console.log(PI);           // Imprime: 3.14159
+console.log(NOMBRE_APP);   // Imprime: Mi Aplicación
+
+// Esto daría error:
+// PI = 3.14;  // Error: No se puede reasignar una constante
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Explicación:</strong> Las constantes se usan para valores que no deben cambiar, como configuraciones, valores matemáticos, o nombres fijos. Por convención, se escriben en MAYÚSCULAS.
+            </div>
+
+            <h2>Reglas para Nombrar Variables</h2>
+            <div class="info-box">
+                <ul>
+                    <li>Pueden contener letras, números, guiones bajos (_) y signos de dólar ($)</li>
+                    <li>Deben comenzar con una letra, guion bajo o signo de dólar</li>
+                    <li>Son sensibles a mayúsculas: <code>nombre</code> es diferente a <code>Nombre</code></li>
+                    <li>NO pueden ser palabras reservadas (como <code>let</code>, <code>if</code>, <code>function</code>)</li>
+                    <li>NO pueden comenzar con números</li>
+                </ul>
+            </div>
+
+            <h3>Ejemplos de Nombres Válidos e Inválidos</h3>
+            <div class="code-container">
+                <div class="code-title">Nombres de variables</div>
+                <pre>
+// VALIDOS
+let nombre;
+let nombre_completo;
+let nombreCompleto;
+let nombre2;
+let _privado;
+let $precio;
+
+// INVALIDOS
+let 2nombre;        // No puede empezar con número
+let nombre-completo; // No puede tener guiones
+let let;            // Palabra reservada
+let if;             // Palabra reservada
+                </pre>
+            </div>
+
+            <h2>Convenciones de Nomenclatura</h2>
+            <p>En JavaScript usamos diferentes estilos para nombrar variables:</p>
+
+            <h3>camelCase (Más común)</h3>
+            <div class="code-container">
+                <pre>
+let nombreCompleto = "Santiago García";
+let numeroDeEstudiantes = 30;
+let estaActivo = true;
+                </pre>
+            </div>
+            <div class="code-explanation">
+                <strong>camelCase:</strong> La primera palabra en minúscula, las siguientes palabras con mayúscula inicial. Es el estándar en JavaScript.
+            </div>
+
+            <h3>snake_case</h3>
+            <div class="code-container">
+                <pre>
+let nombre_completo = "Santiago García";
+let numero_de_estudiantes = 30;
+                </pre>
+            </div>
+            <div class="code-explanation">
+                <strong>snake_case:</strong> Todas las palabras en minúscula separadas por guiones bajos. Menos común en JavaScript.
+            </div>
+
+            <h3>UPPER_CASE (Para constantes)</h3>
+            <div class="code-container">
+                <pre>
+const API_KEY = "abc123";
+const MAX_USUARIOS = 100;
+const TIEMPO_ESPERA = 5000;
+                </pre>
+            </div>
+            <div class="code-explanation">
+                <strong>UPPER_CASE:</strong> Todo en mayúsculas con guiones bajos. Se usa para constantes globales o valores de configuración.
+            </div>
+
+            <h2>Ámbito de las Variables (Scope)</h2>
+            <p>El ámbito determina dónde podemos acceder a una variable en nuestro código.</p>
+
+            <h3>Ámbito Global</h3>
+            <div class="code-container">
+                <pre>
+let mensaje = "Hola mundo";  // Variable global
+
+function saludar() {
+    console.log(mensaje);  // Puede acceder a la variable global
+}
+
+saludar();  // Imprime: Hola mundo
+console.log(mensaje);  // Imprime: Hola mundo
+                </pre>
+            </div>
+
+            <h3>Ámbito Local</h3>
+            <div class="code-container">
+                <pre>
+function calcular() {
+    let resultado = 10 + 5;  // Variable local
+    console.log(resultado);  // Imprime: 15
+}
+
+calcular();
+// console.log(resultado);  // Error: resultado no está definida aquí
+                </pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Importante:</strong> Las variables declaradas dentro de una función solo existen dentro de esa función. Esto se llama ámbito local.
+            </div>
+
+            <h2>Inicialización de Variables</h2>
+            <p>Puedes declarar una variable sin asignarle un valor inmediatamente:</p>
+
+            <div class="code-container">
+                <pre>
+let nombre;
+console.log(nombre);  // Imprime: undefined
+
+nombre = "Santiago";
+console.log(nombre);  // Imprime: Santiago
+
+// También puedes declarar e inicializar en una línea
+let apellido = "García";
+console.log(apellido);  // Imprime: García
+
+// Declarar múltiples variables
+let x = 5, y = 10, z = 15;
+console.log(x, y, z);  // Imprime: 5 10 15
+                </pre>
+            </div>
+
+            <h2>Ejemplo Práctico Completo</h2>
+            <div class="code-container">
+                <div class="code-title">Calculadora de Promedio</div>
+                <pre>
+// Declarar variables para las notas
+let nota1 = 4.5;
+let nota2 = 3.8;
+let nota3 = 4.2;
+
+// Calcular el promedio
+let promedio = (nota1 + nota2 + nota3) / 3;
+
+// Mostrar el resultado
+console.log("Nota 1:", nota1);
+console.log("Nota 2:", nota2);
+console.log("Nota 3:", nota3);
+console.log("Promedio:", promedio.toFixed(2));
+
+// Determinar si aprobó
+const NOTA_MINIMA = 3.0;
+let aprobo = promedio >= NOTA_MINIMA;
+
+console.log("¿Aprobó?:", aprobo ? "Sí" : "No");
+                </pre>
+            </div>
+
+            <div class="code-explanation">
+                <strong>Explicación del ejemplo:</strong>
+                <ul>
+                    <li>Declaramos tres variables para almacenar las notas</li>
+                    <li>Calculamos el promedio dividiendo la suma entre 3</li>
+                    <li>Usamos una constante para la nota mínima</li>
+                    <li>Determinamos si el estudiante aprobó comparando el promedio con la nota mínima</li>
+                    <li><code>toFixed(2)</code> redondea el número a 2 decimales</li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <strong>Resumen:</strong>
+                <ul>
+                    <li>Usa let para variables que van a cambiar</li>
+                    <li>Usa const para valores que no cambian</li>
+                    <li>Mejor no usar var</li>
+                    <li>Los nombres de variables deben ser claros</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="page-navigation">
+            <a href="index.html" class="nav-button prev">Anterior</a>
+            <a href="tipos-datos.html" class="nav-button">Siguiente</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tutorial JavaScript - Santiago García</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+
